@@ -1,0 +1,901 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+  <title>4‑to‑16 Decoder • Two 3‑to‑8 Decoders + Enable Magic</title>
+  <style>
+    :root {
+      --bg: #060b13;
+      --surface: #0d1320;
+      --surface2: #111b28;
+      --text: #e6edf3;
+      --text2: #9aa4b8;
+      --accent: #3b9eff;
+      --accent2: #5eb0ff;
+      --green: #21c872;
+      --green-glow: #2dd87b;
+      --red-dim: #3d4758;
+      --wire-active: #3b9eff;
+      --wire-inactive: #2a3241;
+      --gold: #f5a623;
+      --border: #1a2533;
+      --highlight: #0a121e;
+      --decoder-bg: #15202f;
+      --decoder-border-active: #3b9eff;
+      --decoder-border-inactive: #253040;
+      --output-on: #21c872;
+      --output-off: #1b2532;
+      font-size: 16px;
+    }
+
+    * {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+    }
+
+    body {
+      background: var(--bg);
+      font-family: 'Segoe UI', 'Inter', system-ui, -apple-system, sans-serif;
+      color: var(--text);
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      min-height: 100vh;
+      padding: 20px;
+      background-image:
+        radial-gradient(ellipse at 20% 30%, rgba(59, 158, 255, 0.06) 0%, transparent 55%),
+        radial-gradient(ellipse at 80% 70%, rgba(33, 200, 114, 0.05) 0%, transparent 55%);
+    }
+
+    .container {
+      max-width: 1200px;
+      width: 100%;
+      background: var(--surface);
+      border-radius: 28px;
+      padding: 28px 24px 24px;
+      box-shadow:
+        0 30px 60px rgba(0,0,0,0.6),
+        0 0 0 1px var(--border),
+        inset 0 1px 0 rgba(255,255,255,0.02);
+      display: flex;
+      flex-direction: column;
+      gap: 24px;
+    }
+
+    .header {
+      text-align: center;
+    }
+    .header h1 {
+      font-size: 1.9rem;
+      font-weight: 700;
+      letter-spacing: -0.02em;
+      background: linear-gradient(135deg, #d9e2ec 0%, #3b9eff 45%, #5eb0ff 90%);
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+      background-clip: text;
+      margin-bottom: 6px;
+    }
+    .header .subtitle {
+      font-size: 0.95rem;
+      color: var(--text2);
+      letter-spacing: 0.02em;
+      font-weight: 400;
+    }
+    .badge-row {
+      display: flex;
+      gap: 12px;
+      justify-content: center;
+      flex-wrap: wrap;
+      margin-top: 12px;
+    }
+    .badge {
+      background: var(--surface2);
+      border: 1px solid var(--border);
+      border-radius: 20px;
+      padding: 6px 16px;
+      font-size: 0.75rem;
+      color: var(--text2);
+      letter-spacing: 0.03em;
+      font-weight: 500;
+    }
+    .badge.active-badge {
+      border-color: var(--accent);
+      color: var(--accent);
+      background: rgba(59,158,255,0.08);
+      animation: pulse-badge 2.2s ease-in-out infinite;
+    }
+    @keyframes pulse-badge {
+      0%, 100% { box-shadow: 0 0 0 0 rgba(59,158,255,0.35); }
+      50% { box-shadow: 0 0 0 10px rgba(59,158,255,0); }
+    }
+
+    .main-layout {
+      display: flex;
+      gap: 20px;
+      flex-wrap: wrap;
+    }
+    .diagram-panel {
+      flex: 1 1 680px;
+      min-width: 320px;
+      background: var(--surface2);
+      border-radius: 20px;
+      padding: 12px 8px 8px;
+      border: 1px solid var(--border);
+      position: relative;
+      overflow-x: auto;
+    }
+    .diagram-panel .panel-label {
+      position: absolute;
+      top: 14px;
+      left: 18px;
+      font-size: 0.7rem;
+      text-transform: uppercase;
+      letter-spacing: 0.08em;
+      color: var(--text2);
+      z-index: 2;
+      pointer-events: none;
+      background: rgba(13,19,32,0.7);
+      padding: 2px 8px;
+      border-radius: 6px;
+    }
+    .diagram-panel svg {
+      width: 100%;
+      height: auto;
+      display: block;
+      min-width: 700px;
+    }
+
+    .info-panel {
+      flex: 0 0 310px;
+      display: flex;
+      flex-direction: column;
+      gap: 18px;
+    }
+    .truth-table-wrap {
+      background: var(--surface2);
+      border-radius: 18px;
+      padding: 16px;
+      border: 1px solid var(--border);
+      max-height: 380px;
+      overflow-y: auto;
+    }
+    .truth-table-wrap h3 {
+      font-size: 0.82rem;
+      text-transform: uppercase;
+      letter-spacing: 0.06em;
+      color: var(--text2);
+      margin-bottom: 12px;
+      font-weight: 600;
+      display: flex;
+      align-items: center;
+      gap: 6px;
+    }
+    table.truth-table {
+      width: 100%;
+      border-collapse: collapse;
+      font-size: 0.72rem;
+      font-family: 'SF Mono', 'Cascadia Code', 'Consolas', monospace;
+    }
+    table.truth-table th {
+      background: var(--surface);
+      color: var(--text2);
+      padding: 8px 5px;
+      text-align: center;
+      font-weight: 600;
+      font-size: 0.68rem;
+      letter-spacing: 0.04em;
+      border-bottom: 2px solid var(--border);
+    }
+    table.truth-table td {
+      padding: 6px 5px;
+      text-align: center;
+      border-bottom: 1px solid var(--border);
+      transition: all 0.25s ease;
+    }
+    table.truth-table tbody tr.row-active {
+      background: rgba(59,158,255,0.14);
+      box-shadow: inset 3px 0 0 var(--accent);
+    }
+    table.truth-table tbody tr.row-active td {
+      color: #fff;
+      font-weight: 600;
+    }
+    .col-out {
+      color: var(--green);
+      font-weight: 700;
+    }
+
+    .status-card {
+      background: var(--surface2);
+      border-radius: 18px;
+      padding: 16px;
+      border: 1px solid var(--border);
+    }
+    .status-card h3 {
+      font-size: 0.82rem;
+      text-transform: uppercase;
+      letter-spacing: 0.06em;
+      color: var(--text2);
+      margin-bottom: 12px;
+      font-weight: 600;
+    }
+    .status-row {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      margin-bottom: 8px;
+      font-size: 0.78rem;
+    }
+    .status-dot {
+      width: 10px;
+      height: 10px;
+      border-radius: 50%;
+      flex-shrink: 0;
+      transition: all 0.3s ease;
+    }
+    .status-dot.on { background: var(--green-glow); box-shadow: 0 0 10px var(--green-glow); }
+    .status-dot.off { background: var(--red-dim); }
+    .status-dot.wire-on { background: var(--accent); box-shadow: 0 0 8px var(--accent); }
+    .status-dot.wire-off { background: var(--red-dim); }
+    .status-label { flex: 1; color: var(--text2); }
+    .status-value {
+      font-weight: 600;
+      font-family: 'SF Mono', 'Cascadia Code', 'Consolas', monospace;
+      font-size: 0.78rem;
+    }
+    .status-value.active-text { color: var(--green); }
+    .status-value.inactive-text { color: #6b7a8f; }
+
+    .explain-box {
+      background: var(--surface2);
+      border-radius: 20px;
+      padding: 18px 20px;
+      border: 1px solid var(--border);
+      margin-top: 6px;
+    }
+    .explain-box h3 {
+      font-size: 0.95rem;
+      font-weight: 700;
+      margin-bottom: 10px;
+      color: var(--accent);
+      display: flex;
+      align-items: center;
+      gap: 8px;
+    }
+    .explain-box p {
+      font-size: 0.82rem;
+      line-height: 1.6;
+      color: #cbd5e1;
+      margin-bottom: 8px;
+    }
+    .explain-box ul {
+      list-style: none;
+      padding-left: 6px;
+      font-size: 0.8rem;
+      color: #b9c2d0;
+    }
+    .explain-box ul li {
+      margin-bottom: 6px;
+      display: flex;
+      align-items: baseline;
+      gap: 6px;
+    }
+    .explain-box ul li::before {
+      content: "▹";
+      color: var(--accent);
+      font-weight: bold;
+    }
+    .input-hint {
+      text-align: center;
+      font-size: 0.72rem;
+      color: #6b7a8f;
+      margin-top: 10px;
+      letter-spacing: 0.03em;
+    }
+    .input-hint span {
+      color: var(--accent);
+      cursor: default;
+      font-weight: 600;
+    }
+    hr {
+      border-color: var(--border);
+      margin: 10px 0;
+    }
+
+    @media (max-width: 800px) {
+      .main-layout {
+        flex-direction: column;
+      }
+      .diagram-panel {
+        min-width: auto;
+      }
+      .info-panel {
+        flex: 1 1 auto;
+        flex-direction: row;
+        flex-wrap: wrap;
+      }
+      .truth-table-wrap, .status-card {
+        flex: 1 1 250px;
+      }
+      .container {
+        padding: 16px 12px 16px;
+      }
+      .header h1 {
+        font-size: 1.4rem;
+      }
+    }
+  </style>
+</head>
+<body>
+<div class="container">
+  <div class="header">
+    <h1>From 3‑to‑8 to 4‑to‑16: The Enable Trick</h1>
+    <p class="subtitle">Two 3‑to‑8 decoders + one smart enable signal = one full 4‑to‑16 decoder</p>
+    <div class="badge-row">
+      <span class="badge">Input A → chooses which decoder works</span>
+      <span class="badge">Inputs B, C, D → shared select lines</span>
+      <span class="badge active-badge" id="activeDecoderBadge">Decoder 0 active (Y0–Y7)</span>
+    </div>
+  </div>
+
+  <div class="main-layout">
+    <!-- Diagram Panel -->
+    <div class="diagram-panel" id="diagramPanel">
+      <span class="panel-label">Circuit Diagram — click input circles to toggle</span>
+      <svg viewBox="0 0 1050 750" xmlns="http://www.w3.org/2000/svg" id="mainSvg">
+        <defs>
+          <filter id="glowActive" x="-20%" y="-20%" width="140%" height="140%">
+            <feGaussianBlur stdDeviation="3.5" result="blur" />
+            <feMerge>
+              <feMergeNode in="blur" />
+              <feMergeNode in="SourceGraphic" />
+            </feMerge>
+          </filter>
+          <filter id="glowOutput" x="-30%" y="-30%" width="160%" height="160%">
+            <feGaussianBlur stdDeviation="5" result="blur" />
+            <feMerge>
+              <feMergeNode in="blur" />
+              <feMergeNode in="SourceGraphic" />
+            </feMerge>
+          </filter>
+          <marker id="arrowhead" markerWidth="8" markerHeight="6" refX="7" refY="3" orient="auto">
+            <polygon points="0 0, 8 3, 0 6" fill="#3b9eff" />
+          </marker>
+          <!-- Inverter symbol -->
+          <symbol id="inverterSymbol" viewBox="0 0 34 26">
+            <polygon points="0,0 24,13 0,26" fill="none" stroke="currentColor" stroke-width="2.8" stroke-linejoin="round" />
+            <circle cx="29" cy="13" r="4" fill="none" stroke="currentColor" stroke-width="2.5" />
+          </symbol>
+        </defs>
+
+        <!-- Subtle grid -->
+        <pattern id="grid" width="40" height="40" patternUnits="userSpaceOnUse">
+          <path d="M 40 0 L 0 0 0 40" fill="none" stroke="rgba(255,255,255,0.012)" stroke-width="1" />
+        </pattern>
+        <rect x="0" y="0" width="1050" height="750" fill="url(#grid)" pointer-events="none" />
+
+        <!-- Decoder 1 (top) – handles Y8–Y15, enabled when A=1 -->
+        <g id="decoder1Block">
+          <rect x="310" y="55" width="230" height="285" rx="14" ry="14"
+                fill="var(--decoder-bg)" stroke="var(--decoder-border-inactive)" stroke-width="3"
+                id="decoder1Rect" />
+          <text x="425" y="82" text-anchor="middle" font-size="15" font-weight="700" fill="#e2e8f0">Decoder 1</text>
+          <text x="425" y="100" text-anchor="middle" font-size="9" fill="#8b9bb4">3‑to‑8 with Enable</text>
+          <line x1="310" y1="113" x2="540" y2="113" stroke="#253040" stroke-width="0.8" opacity="0.8" />
+          <text x="318" y="132" font-size="9" fill="#64748b" font-family="monospace">EN</text>
+          <text x="318" y="198" font-size="9" fill="#64748b" font-family="monospace">S₂</text>
+          <text x="318" y="228" font-size="9" fill="#64748b" font-family="monospace">S₁</text>
+          <text x="318" y="258" font-size="9" fill="#64748b" font-family="monospace">S₀</text>
+          <!-- output labels inside -->
+          <text x="532" y="132" text-anchor="end" font-size="8" fill="#64748b" font-family="monospace">Y8</text>
+          <text x="532" y="157" text-anchor="end" font-size="8" fill="#64748b" font-family="monospace">Y9</text>
+          <text x="532" y="182" text-anchor="end" font-size="8" fill="#64748b" font-family="monospace">Y10</text>
+          <text x="532" y="207" text-anchor="end" font-size="8" fill="#64748b" font-family="monospace">Y11</text>
+          <text x="532" y="232" text-anchor="end" font-size="8" fill="#64748b" font-family="monospace">Y12</text>
+          <text x="532" y="257" text-anchor="end" font-size="8" fill="#64748b" font-family="monospace">Y13</text>
+          <text x="532" y="282" text-anchor="end" font-size="8" fill="#64748b" font-family="monospace">Y14</text>
+          <text x="532" y="307" text-anchor="end" font-size="8" fill="#64748b" font-family="monospace">Y15</text>
+        </g>
+
+        <!-- Decoder 0 (bottom) – handles Y0–Y7, enabled when A=0 -->
+        <g id="decoder0Block">
+          <rect x="310" y="415" width="230" height="285" rx="14" ry="14"
+                fill="var(--decoder-bg)" stroke="var(--decoder-border-inactive)" stroke-width="3"
+                id="decoder0Rect" />
+          <text x="425" y="442" text-anchor="middle" font-size="15" font-weight="700" fill="#e2e8f0">Decoder 0</text>
+          <text x="425" y="460" text-anchor="middle" font-size="9" fill="#8b9bb4">3‑to‑8 with Enable</text>
+          <line x1="310" y1="473" x2="540" y2="473" stroke="#253040" stroke-width="0.8" opacity="0.8" />
+          <text x="318" y="492" font-size="9" fill="#64748b" font-family="monospace">EN</text>
+          <text x="318" y="558" font-size="9" fill="#64748b" font-family="monospace">S₂</text>
+          <text x="318" y="588" font-size="9" fill="#64748b" font-family="monospace">S₁</text>
+          <text x="318" y="618" font-size="9" fill="#64748b" font-family="monospace">S₀</text>
+          <text x="532" y="492" text-anchor="end" font-size="8" fill="#64748b" font-family="monospace">Y0</text>
+          <text x="532" y="517" text-anchor="end" font-size="8" fill="#64748b" font-family="monospace">Y1</text>
+          <text x="532" y="542" text-anchor="end" font-size="8" fill="#64748b" font-family="monospace">Y2</text>
+          <text x="532" y="567" text-anchor="end" font-size="8" fill="#64748b" font-family="monospace">Y3</text>
+          <text x="532" y="592" text-anchor="end" font-size="8" fill="#64748b" font-family="monospace">Y4</text>
+          <text x="532" y="617" text-anchor="end" font-size="8" fill="#64748b" font-family="monospace">Y5</text>
+          <text x="532" y="642" text-anchor="end" font-size="8" fill="#64748b" font-family="monospace">Y6</text>
+          <text x="532" y="667" text-anchor="end" font-size="8" fill="#64748b" font-family="monospace">Y7</text>
+        </g>
+
+        <!-- Input nodes (clickable) -->
+        <g id="inputA" class="input-node" style="cursor:pointer" onclick="toggleInput('A')">
+          <circle cx="70" cy="110" r="24" fill="#131c2b" stroke="#3d4a5e" stroke-width="3" id="circleA" />
+          <text x="70" y="116" text-anchor="middle" font-size="16" font-weight="700" fill="#e2e8f0" font-family="monospace" id="textA">0</text>
+          <text x="70" y="150" text-anchor="middle" font-size="12" font-weight="600" fill="#94a3b8">A (MSB)</text>
+          <text x="70" y="164" text-anchor="middle" font-size="10" fill="#64748b">Enable Ctrl</text>
+        </g>
+        <g id="inputB" class="input-node" style="cursor:pointer" onclick="toggleInput('B')">
+          <circle cx="70" cy="280" r="24" fill="#131c2b" stroke="#3d4a5e" stroke-width="3" id="circleB" />
+          <text x="70" y="286" text-anchor="middle" font-size="16" font-weight="700" fill="#e2e8f0" font-family="monospace" id="textB">0</text>
+          <text x="70" y="320" text-anchor="middle" font-size="12" font-weight="600" fill="#94a3b8">B</text>
+        </g>
+        <g id="inputC" class="input-node" style="cursor:pointer" onclick="toggleInput('C')">
+          <circle cx="70" cy="420" r="24" fill="#131c2b" stroke="#3d4a5e" stroke-width="3" id="circleC" />
+          <text x="70" y="426" text-anchor="middle" font-size="16" font-weight="700" fill="#e2e8f0" font-family="monospace" id="textC">0</text>
+          <text x="70" y="460" text-anchor="middle" font-size="12" font-weight="600" fill="#94a3b8">C</text>
+        </g>
+        <g id="inputD" class="input-node" style="cursor:pointer" onclick="toggleInput('D')">
+          <circle cx="70" cy="560" r="24" fill="#131c2b" stroke="#3d4a5e" stroke-width="3" id="circleD" />
+          <text x="70" y="566" text-anchor="middle" font-size="16" font-weight="700" fill="#e2e8f0" font-family="monospace" id="textD">0</text>
+          <text x="70" y="600" text-anchor="middle" font-size="12" font-weight="600" fill="#94a3b8">D (LSB)</text>
+        </g>
+
+        <!-- WIRES -->
+        <!-- A wire: to decoder1 enable directly, and through inverter to decoder0 enable -->
+        <g id="wireAtoDec1">
+          <path d="M 94 110 L 180 110 L 220 75 L 310 75" fill="none" stroke="#2a3241" stroke-width="3.5" stroke-linecap="round" stroke-linejoin="round" id="wireAdec1" />
+        </g>
+        <g id="wireAtoInverter">
+          <path d="M 180 110 L 220 110 L 220 435 L 280 435" fill="none" stroke="#2a3241" stroke-width="3.5" stroke-linecap="round" stroke-linejoin="round" id="wireAtoInv" />
+        </g>
+        <g id="inverterGroup" transform="translate(272, 422)">
+          <use href="#inverterSymbol" width="34" height="26" stroke="#2a3241" id="inverterUse" />
+        </g>
+        <g id="wireInvToDec0">
+          <line x1="308" y1="435" x2="310" y2="435" stroke="#2a3241" stroke-width="3.5" stroke-linecap="round" id="wireInvDec0" />
+        </g>
+
+        <!-- B wire (S₂ for both decoders) -->
+        <g id="wireBtoDec1">
+          <path d="M 94 280 L 190 280 L 230 191 L 310 191" fill="none" stroke="#2a3241" stroke-width="3.5" stroke-linecap="round" stroke-linejoin="round" id="wireBdec1" />
+        </g>
+        <g id="wireBtoDec0">
+          <path d="M 190 280 L 230 280 L 230 551 L 310 551" fill="none" stroke="#2a3241" stroke-width="3.5" stroke-linecap="round" stroke-linejoin="round" id="wireBdec0" />
+        </g>
+
+        <!-- C wire (S₁) -->
+        <g id="wireCtoDec1">
+          <path d="M 94 420 L 200 420 L 250 221 L 310 221" fill="none" stroke="#2a3241" stroke-width="3.5" stroke-linecap="round" stroke-linejoin="round" id="wireCdec1" />
+        </g>
+        <g id="wireCtoDec0">
+          <path d="M 200 420 L 250 420 L 250 581 L 310 581" fill="none" stroke="#2a3241" stroke-width="3.5" stroke-linecap="round" stroke-linejoin="round" id="wireCdec0" />
+        </g>
+
+        <!-- D wire (S₀) -->
+        <g id="wireDtoDec1">
+          <path d="M 94 560 L 210 560 L 260 251 L 310 251" fill="none" stroke="#2a3241" stroke-width="3.5" stroke-linecap="round" stroke-linejoin="round" id="wireDdec1" />
+        </g>
+        <g id="wireDtoDec0">
+          <path d="M 210 560 L 260 560 L 260 611 L 310 611" fill="none" stroke="#2a3241" stroke-width="3.5" stroke-linecap="round" stroke-linejoin="round" id="wireDdec0" />
+        </g>
+
+        <!-- OUTPUTS (16 lines) Decoder 1: Y8–Y15 -->
+        <g id="outputsDecoder1">
+          <!-- Y8 -->
+          <line x1="540" y1="128" x2="640" y2="128" stroke="#2a3241" stroke-width="2.8" stroke-linecap="round" id="outWireY8" />
+          <circle cx="665" cy="128" r="9" fill="#1b2532" stroke="#2a3241" stroke-width="2.5" id="outDotY8" />
+          <text x="682" y="132" font-size="10" font-weight="700" fill="#8b9bb4" font-family="monospace">Y8</text>
+          <!-- Y9 -->
+          <line x1="540" y1="153" x2="640" y2="153" stroke="#2a3241" stroke-width="2.8" stroke-linecap="round" id="outWireY9" />
+          <circle cx="665" cy="153" r="9" fill="#1b2532" stroke="#2a3241" stroke-width="2.5" id="outDotY9" />
+          <text x="682" y="157" font-size="10" font-weight="700" fill="#8b9bb4" font-family="monospace">Y9</text>
+          <!-- Y10 -->
+          <line x1="540" y1="178" x2="640" y2="178" stroke="#2a3241" stroke-width="2.8" stroke-linecap="round" id="outWireY10" />
+          <circle cx="665" cy="178" r="9" fill="#1b2532" stroke="#2a3241" stroke-width="2.5" id="outDotY10" />
+          <text x="682" y="182" font-size="10" font-weight="700" fill="#8b9bb4" font-family="monospace">Y10</text>
+          <!-- Y11 -->
+          <line x1="540" y1="203" x2="640" y2="203" stroke="#2a3241" stroke-width="2.8" stroke-linecap="round" id="outWireY11" />
+          <circle cx="665" cy="203" r="9" fill="#1b2532" stroke="#2a3241" stroke-width="2.5" id="outDotY11" />
+          <text x="682" y="207" font-size="10" font-weight="700" fill="#8b9bb4" font-family="monospace">Y11</text>
+          <!-- Y12 -->
+          <line x1="540" y1="228" x2="640" y2="228" stroke="#2a3241" stroke-width="2.8" stroke-linecap="round" id="outWireY12" />
+          <circle cx="665" cy="228" r="9" fill="#1b2532" stroke="#2a3241" stroke-width="2.5" id="outDotY12" />
+          <text x="682" y="232" font-size="10" font-weight="700" fill="#8b9bb4" font-family="monospace">Y12</text>
+          <!-- Y13 -->
+          <line x1="540" y1="253" x2="640" y2="253" stroke="#2a3241" stroke-width="2.8" stroke-linecap="round" id="outWireY13" />
+          <circle cx="665" cy="253" r="9" fill="#1b2532" stroke="#2a3241" stroke-width="2.5" id="outDotY13" />
+          <text x="682" y="257" font-size="10" font-weight="700" fill="#8b9bb4" font-family="monospace">Y13</text>
+          <!-- Y14 -->
+          <line x1="540" y1="278" x2="640" y2="278" stroke="#2a3241" stroke-width="2.8" stroke-linecap="round" id="outWireY14" />
+          <circle cx="665" cy="278" r="9" fill="#1b2532" stroke="#2a3241" stroke-width="2.5" id="outDotY14" />
+          <text x="682" y="282" font-size="10" font-weight="700" fill="#8b9bb4" font-family="monospace">Y14</text>
+          <!-- Y15 -->
+          <line x1="540" y1="303" x2="640" y2="303" stroke="#2a3241" stroke-width="2.8" stroke-linecap="round" id="outWireY15" />
+          <circle cx="665" cy="303" r="9" fill="#1b2532" stroke="#2a3241" stroke-width="2.5" id="outDotY15" />
+          <text x="682" y="307" font-size="10" font-weight="700" fill="#8b9bb4" font-family="monospace">Y15</text>
+        </g>
+
+        <!-- Outputs Decoder 0: Y0–Y7 -->
+        <g id="outputsDecoder0">
+          <line x1="540" y1="488" x2="640" y2="488" stroke="#2a3241" stroke-width="2.8" stroke-linecap="round" id="outWireY0" />
+          <circle cx="665" cy="488" r="9" fill="#1b2532" stroke="#2a3241" stroke-width="2.5" id="outDotY0" />
+          <text x="682" y="492" font-size="10" font-weight="700" fill="#8b9bb4" font-family="monospace">Y0</text>
+          <!-- Y1 -->
+          <line x1="540" y1="513" x2="640" y2="513" stroke="#2a3241" stroke-width="2.8" stroke-linecap="round" id="outWireY1" />
+          <circle cx="665" cy="513" r="9" fill="#1b2532" stroke="#2a3241" stroke-width="2.5" id="outDotY1" />
+          <text x="682" y="517" font-size="10" font-weight="700" fill="#8b9bb4" font-family="monospace">Y1</text>
+          <!-- Y2 -->
+          <line x1="540" y1="538" x2="640" y2="538" stroke="#2a3241" stroke-width="2.8" stroke-linecap="round" id="outWireY2" />
+          <circle cx="665" cy="538" r="9" fill="#1b2532" stroke="#2a3241" stroke-width="2.5" id="outDotY2" />
+          <text x="682" y="542" font-size="10" font-weight="700" fill="#8b9bb4" font-family="monospace">Y2</text>
+          <!-- Y3 -->
+          <line x1="540" y1="563" x2="640" y2="563" stroke="#2a3241" stroke-width="2.8" stroke-linecap="round" id="outWireY3" />
+          <circle cx="665" cy="563" r="9" fill="#1b2532" stroke="#2a3241" stroke-width="2.5" id="outDotY3" />
+          <text x="682" y="567" font-size="10" font-weight="700" fill="#8b9bb4" font-family="monospace">Y3</text>
+          <!-- Y4 -->
+          <line x1="540" y1="588" x2="640" y2="588" stroke="#2a3241" stroke-width="2.8" stroke-linecap="round" id="outWireY4" />
+          <circle cx="665" cy="588" r="9" fill="#1b2532" stroke="#2a3241" stroke-width="2.5" id="outDotY4" />
+          <text x="682" y="592" font-size="10" font-weight="700" fill="#8b9bb4" font-family="monospace">Y4</text>
+          <!-- Y5 -->
+          <line x1="540" y1="613" x2="640" y2="613" stroke="#2a3241" stroke-width="2.8" stroke-linecap="round" id="outWireY5" />
+          <circle cx="665" cy="613" r="9" fill="#1b2532" stroke="#2a3241" stroke-width="2.5" id="outDotY5" />
+          <text x="682" y="617" font-size="10" font-weight="700" fill="#8b9bb4" font-family="monospace">Y5</text>
+          <!-- Y6 -->
+          <line x1="540" y1="638" x2="640" y2="638" stroke="#2a3241" stroke-width="2.8" stroke-linecap="round" id="outWireY6" />
+          <circle cx="665" cy="638" r="9" fill="#1b2532" stroke="#2a3241" stroke-width="2.5" id="outDotY6" />
+          <text x="682" y="642" font-size="10" font-weight="700" fill="#8b9bb4" font-family="monospace">Y6</text>
+          <!-- Y7 -->
+          <line x1="540" y1="663" x2="640" y2="663" stroke="#2a3241" stroke-width="2.8" stroke-linecap="round" id="outWireY7" />
+          <circle cx="665" cy="663" r="9" fill="#1b2532" stroke="#2a3241" stroke-width="2.5" id="outDotY7" />
+          <text x="682" y="667" font-size="10" font-weight="700" fill="#8b9bb4" font-family="monospace">Y7</text>
+        </g>
+
+        <!-- Annotation labels -->
+        <text x="240" y="68" font-size="9" fill="#5c6b82" font-family="monospace" text-anchor="end">EN=</text>
+        <text x="266" y="424" font-size="9" fill="#5c6b82" font-family="monospace" text-anchor="end">EN=</text>
+
+        <!-- Legend -->
+        <g transform="translate(740, 670)" opacity="0.75">
+          <rect x="0" y="0" width="230" height="60" rx="10" fill="none" stroke="#253040" stroke-width="1.5" />
+          <text x="115" y="18" text-anchor="middle" font-size="9" fill="#64748b" font-weight="600">LEGEND</text>
+          <circle cx="20" cy="38" r="6" fill="#21c872" />
+          <text x="34" y="42" font-size="9" fill="#8b9bb4">Active output</text>
+          <line x1="110" y1="38" x2="150" y2="38" stroke="#3b9eff" stroke-width="3" />
+          <text x="158" y="42" font-size="9" fill="#8b9bb4">Active wire</text>
+        </g>
+      </svg>
+      <p class="input-hint">👆 Click the <span>A</span>, <span>B</span>, <span>C</span>, <span>D</span> circles (or press those keys) to toggle values</p>
+    </div>
+
+    <!-- Info Panel -->
+    <div class="info-panel">
+      <div class="truth-table-wrap">
+        <h3>📋 4‑to‑16 Truth Table</h3>
+        <table class="truth-table">
+          <thead>
+            <tr><th>A</th><th>B</th><th>C</th><th>D</th><th>Decoder</th><th class="col-out">Output</th></tr>
+          </thead>
+          <tbody id="truthTableBody"></tbody>
+        </table>
+      </div>
+
+      <div class="status-card" id="statusCard">
+        <h3>🔍 Live Status</h3>
+        <div class="status-row">
+          <div class="status-dot wire-off" id="statusDotA"></div>
+          <span class="status-label">A (Enable control)</span>
+          <span class="status-value" id="statusValA">0</span>
+        </div>
+        <div class="status-row">
+          <div class="status-dot wire-off" id="statusDotB"></div>
+          <span class="status-label">B (Select S₂)</span>
+          <span class="status-value" id="statusValB">0</span>
+        </div>
+        <div class="status-row">
+          <div class="status-dot wire-off" id="statusDotC"></div>
+          <span class="status-label">C (Select S₁)</span>
+          <span class="status-value" id="statusValC">0</span>
+        </div>
+        <div class="status-row">
+          <div class="status-dot wire-off" id="statusDotD"></div>
+          <span class="status-label">D (Select S₀)</span>
+          <span class="status-value" id="statusValD">0</span>
+        </div>
+        <hr />
+        <div class="status-row">
+          <div class="status-dot on" id="statusDotDec0"></div>
+          <span class="status-label">Decoder 0 (Y0–Y7)</span>
+          <span class="status-value active-text" id="statusValDec0">ENABLED</span>
+        </div>
+        <div class="status-row">
+          <div class="status-dot off" id="statusDotDec1"></div>
+          <span class="status-label">Decoder 1 (Y8–Y15)</span>
+          <span class="status-value inactive-text" id="statusValDec1">DISABLED</span>
+        </div>
+        <hr />
+        <div class="status-row">
+          <span class="status-label" style="font-weight:700;">🎯 Active Output</span>
+          <span class="status-value active-text" id="statusActiveOut" style="font-size:1.1rem;">Y0</span>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- “Dumb human” explanation box -->
+  <div class="explain-box">
+    <h3>🧠 Explain like I’m a … curious human</h3>
+    <p><strong>You have two 3‑to‑8 decoders.</strong> Each one can light up one of its 8 outputs when it’s <em>awake</em>. But we need to control 16 outputs. That’s where the <strong>enable pin</strong> becomes a magic switch.</p>
+    <ul>
+      <li><strong>Input A is the boss.</strong> It doesn’t directly pick an output – it chooses <em>which decoder is allowed to work</em>.</li>
+      <li>When <strong>A = 0</strong>, the bottom decoder (Decoder 0) wakes up. It reads B, C, D and turns on one of Y0–Y7.</li>
+      <li>When <strong>A = 1</strong>, the top decoder (Decoder 1) wakes up instead. It uses the <em>same</em> B, C, D to turn on one of Y8–Y15.</li>
+      <li>The little triangle (inverter) flips the signal for Decoder 0, so it’s active only when A = 0.</li>
+    </ul>
+    <p><em>In short:</em> The enable pin acts like a “sleep/wake” switch. Only one decoder is awake at a time, and together they cover all 16 possibilities. That’s how you build a 4‑to‑16 decoder from two 3‑to‑8 ones!</p>
+  </div>
+</div>
+
+<script>
+  (function() {
+    // State: four inputs A, B, C, D
+    const state = { A: 0, B: 0, C: 0, D: 0 };
+
+    // Helper to get the active output index (0-15) from inputs
+    function getActiveOutputIndex() {
+      return (state.A << 3) | (state.B << 2) | (state.C << 1) | state.D;
+    }
+
+    function getActiveDecoder() {
+      return state.A === 1 ? 1 : 0; // 1 = Decoder1 (top), 0 = Decoder0 (bottom)
+    }
+
+    // DOM references
+    const R = {
+      // Input circles & text
+      circleA: document.getElementById('circleA'),
+      circleB: document.getElementById('circleB'),
+      circleC: document.getElementById('circleC'),
+      circleD: document.getElementById('circleD'),
+      textA: document.getElementById('textA'),
+      textB: document.getElementById('textB'),
+      textC: document.getElementById('textC'),
+      textD: document.getElementById('textD'),
+      // Decoder rects
+      decoder1Rect: document.getElementById('decoder1Rect'),
+      decoder0Rect: document.getElementById('decoder0Rect'),
+      // A wire paths
+      wireAdec1: document.getElementById('wireAdec1'),
+      wireAtoInv: document.getElementById('wireAtoInv'),
+      wireInvDec0: document.getElementById('wireInvDec0'),
+      inverterUse: document.getElementById('inverterUse'),
+      // B wires
+      wireBdec1: document.getElementById('wireBdec1'),
+      wireBdec0: document.getElementById('wireBdec0'),
+      // C wires
+      wireCdec1: document.getElementById('wireCdec1'),
+      wireCdec0: document.getElementById('wireCdec0'),
+      // D wires
+      wireDdec1: document.getElementById('wireDdec1'),
+      wireDdec0: document.getElementById('wireDdec0'),
+      // Output wires & dots arrays
+      outWires: [],
+      outDots: [],
+      // Status elements
+      statusDotA: document.getElementById('statusDotA'),
+      statusDotB: document.getElementById('statusDotB'),
+      statusDotC: document.getElementById('statusDotC'),
+      statusDotD: document.getElementById('statusDotD'),
+      statusValA: document.getElementById('statusValA'),
+      statusValB: document.getElementById('statusValB'),
+      statusValC: document.getElementById('statusValC'),
+      statusValD: document.getElementById('statusValD'),
+      statusDotDec0: document.getElementById('statusDotDec0'),
+      statusDotDec1: document.getElementById('statusDotDec1'),
+      statusValDec0: document.getElementById('statusValDec0'),
+      statusValDec1: document.getElementById('statusValDec1'),
+      statusActiveOut: document.getElementById('statusActiveOut'),
+      activeDecoderBadge: document.getElementById('activeDecoderBadge'),
+      truthTableBody: document.getElementById('truthTableBody'),
+    };
+
+    // Gather output references for Y0..Y15
+    for (let i = 0; i < 16; i++) {
+      R.outWires.push(document.getElementById('outWireY' + i));
+      R.outDots.push(document.getElementById('outDotY' + i));
+    }
+
+    // Color constants (matching CSS)
+    const COL = {
+      wireActive: '#3b9eff',
+      wireInactive: '#2a3241',
+      decoderBorderActive: '#3b9eff',
+      decoderBorderInactive: '#253040',
+      decoderBgActive: '#1a2740',
+      decoderBgInactive: '#15202f',
+      outputOn: '#21c872',
+      outputOff: '#1b2532',
+      outputStrokeOn: '#21c872',
+      outputStrokeOff: '#2a3241',
+      dotOn: '#21c872',
+      dotOff: '#1b2532',
+      dotStrokeOn: '#21c872',
+      dotStrokeOff: '#2a3241',
+      inputCircleActive: '#0f1825',
+      inputCircleInactive: '#131c2b',
+      inputStrokeActive: '#3b9eff',
+      inputStrokeInactive: '#3d4a5e',
+      textActive: '#3b9eff',
+      textInactive: '#e2e8f0',
+    };
+
+    function updateAll() {
+      const a = state.A, b = state.B, c = state.C, d = state.D;
+      const activeDec = getActiveDecoder();
+      const activeOutIdx = getActiveOutputIndex();
+
+      // Input circles
+      [R.circleA, R.circleB, R.circleC, R.circleD].forEach((circ, i) => {
+        const val = [a, b, c, d][i];
+        circ.setAttribute('fill', val ? COL.inputCircleActive : COL.inputCircleInactive);
+        circ.setAttribute('stroke', val ? COL.inputStrokeActive : COL.inputStrokeInactive);
+      });
+      R.textA.textContent = a; R.textB.textContent = b; R.textC.textContent = c; R.textD.textContent = d;
+      [R.textA, R.textB, R.textC, R.textD].forEach((txt, i) => {
+        txt.setAttribute('fill', [a,b,c,d][i] ? COL.textActive : COL.textInactive);
+      });
+
+      // A wires & inverter
+      const wireAtoDec1Color = a === 1 ? COL.wireActive : COL.wireInactive;
+      const wireAtoDec0Color = a === 0 ? COL.wireActive : COL.wireInactive;
+      R.wireAdec1.setAttribute('stroke', wireAtoDec1Color);
+      R.wireAtoInv.setAttribute('stroke', wireAtoDec0Color);
+      R.wireInvDec0.setAttribute('stroke', wireAtoDec0Color);
+      R.inverterUse.setAttribute('stroke', wireAtoDec0Color);
+      if (a === 1) {
+        R.wireAdec1.setAttribute('filter', 'url(#glowActive)');
+        R.wireAtoInv.removeAttribute('filter');
+        R.wireInvDec0.removeAttribute('filter');
+      } else {
+        R.wireAdec1.removeAttribute('filter');
+        R.wireAtoInv.setAttribute('filter', 'url(#glowActive)');
+        R.wireInvDec0.setAttribute('filter', 'url(#glowActive)');
+      }
+
+      // B wires
+      const wireBColor = b === 1 ? COL.wireActive : COL.wireInactive;
+      R.wireBdec1.setAttribute('stroke', wireBColor);
+      R.wireBdec0.setAttribute('stroke', wireBColor);
+      if (b) { R.wireBdec1.setAttribute('filter','url(#glowActive)'); R.wireBdec0.setAttribute('filter','url(#glowActive)'); }
+      else { R.wireBdec1.removeAttribute('filter'); R.wireBdec0.removeAttribute('filter'); }
+
+      // C wires
+      const wireCColor = c === 1 ? COL.wireActive : COL.wireInactive;
+      R.wireCdec1.setAttribute('stroke', wireCColor);
+      R.wireCdec0.setAttribute('stroke', wireCColor);
+      if (c) { R.wireCdec1.setAttribute('filter','url(#glowActive)'); R.wireCdec0.setAttribute('filter','url(#glowActive)'); }
+      else { R.wireCdec1.removeAttribute('filter'); R.wireCdec0.removeAttribute('filter'); }
+
+      // D wires
+      const wireDColor = d === 1 ? COL.wireActive : COL.wireInactive;
+      R.wireDdec1.setAttribute('stroke', wireDColor);
+      R.wireDdec0.setAttribute('stroke', wireDColor);
+      if (d) { R.wireDdec1.setAttribute('filter','url(#glowActive)'); R.wireDdec0.setAttribute('filter','url(#glowActive)'); }
+      else { R.wireDdec1.removeAttribute('filter'); R.wireDdec0.removeAttribute('filter'); }
+
+      // Decoder blocks
+      if (activeDec === 1) {
+        R.decoder1Rect.setAttribute('stroke', COL.decoderBorderActive);
+        R.decoder1Rect.setAttribute('fill', COL.decoderBgActive);
+        R.decoder1Rect.setAttribute('filter', 'url(#glowActive)');
+        R.decoder0Rect.setAttribute('stroke', COL.decoderBorderInactive);
+        R.decoder0Rect.setAttribute('fill', COL.decoderBgInactive);
+        R.decoder0Rect.removeAttribute('filter');
+      } else {
+        R.decoder0Rect.setAttribute('stroke', COL.decoderBorderActive);
+        R.decoder0Rect.setAttribute('fill', COL.decoderBgActive);
+        R.decoder0Rect.setAttribute('filter', 'url(#glowActive)');
+        R.decoder1Rect.setAttribute('stroke', COL.decoderBorderInactive);
+        R.decoder1Rect.setAttribute('fill', COL.decoderBgInactive);
+        R.decoder1Rect.removeAttribute('filter');
+      }
+
+      // Output indicators
+      for (let i = 0; i < 16; i++) {
+        const wire = R.outWires[i];
+        const dot = R.outDots[i];
+        const active = i === activeOutIdx;
+        wire.setAttribute('stroke', active ? COL.outputStrokeOn : COL.outputStrokeOff);
+        dot.setAttribute('fill', active ? COL.dotOn : COL.dotOff);
+        dot.setAttribute('stroke', active ? COL.dotStrokeOn : COL.dotStrokeOff);
+        if (active) {
+          wire.setAttribute('filter', 'url(#glowOutput)');
+          dot.setAttribute('filter', 'url(#glowOutput)');
+          dot.setAttribute('r', '11');
+        } else {
+          wire.removeAttribute('filter');
+          dot.removeAttribute('filter');
+          dot.setAttribute('r', '9');
+        }
+      }
+
+      // Status panel
+      R.statusDotA.className = 'status-dot ' + (a ? 'wire-on' : 'wire-off');
+      R.statusDotB.className = 'status-dot ' + (b ? 'wire-on' : 'wire-off');
+      R.statusDotC.className = 'status-dot ' + (c ? 'wire-on' : 'wire-off');
+      R.statusDotD.className = 'status-dot ' + (d ? 'wire-on' : 'wire-off');
+      R.statusValA.textContent = a; R.statusValB.textContent = b; R.statusValC.textContent = c; R.statusValD.textContent = d;
+
+      if (activeDec === 0) {
+        R.statusDotDec0.className = 'status-dot on';
+        R.statusDotDec1.className = 'status-dot off';
+        R.statusValDec0.textContent = 'ENABLED';
+        R.statusValDec0.className = 'status-value active-text';
+        R.statusValDec1.textContent = 'DISABLED';
+        R.statusValDec1.className = 'status-value inactive-text';
+      } else {
+        R.statusDotDec0.className = 'status-dot off';
+        R.statusDotDec1.className = 'status-dot on';
+        R.statusValDec0.textContent = 'DISABLED';
+        R.statusValDec0.className = 'status-value inactive-text';
+        R.statusValDec1.textContent = 'ENABLED';
+        R.statusValDec1.className = 'status-value active-text';
+      }
+      R.statusActiveOut.textContent = 'Y' + activeOutIdx;
+      R.activeDecoderBadge.textContent = 'Decoder ' + activeDec + ' active (Y' + (activeDec*8) + '–Y' + (activeDec*8+7) + ')';
+
+      // Truth table highlight
+      const rows = R.truthTableBody.querySelectorAll('tr');
+      rows.forEach((row, idx) => {
+        if (idx === activeOutIdx) row.classList.add('row-active');
+        else row.classList.remove('row-active');
+      });
+    }
+
+    // Build truth table 4‑to‑16
+    function buildTruthTable() {
+      const tbody = R.truthTableBody;
+      tbody.innerHTML = '';
+      for (let i = 0; i < 16; i++) {
+        const a = (i >> 3) & 1;
+        const b = (i >> 2) & 1;
+        const c = (i >> 1) & 1;
+        const d = i & 1;
+        const decoder = a === 1 ? '1' : '0';
+        const out = 'Y' + i;
+        const tr = document.createElement('tr');
+        tr.innerHTML = `<td>${a}</td><td>${b}</td><td>${c}</td><td>${d}</td><td>Dec ${decoder}</td><td class="col-out">${out}</td>`;
+        tbody.appendChild(tr);
+      }
+    }
+
+    // Toggle input
+    window.toggleInput = function(inputName) {
+      if (inputName === 'A') state.A = state.A ? 0 : 1;
+      if (inputName === 'B') state.B = state.B ? 0 : 1;
+      if (inputName === 'C') state.C = state.C ? 0 : 1;
+      if (inputName === 'D') state.D = state.D ? 0 : 1;
+      updateAll();
+    };
+
+    // Keyboard support
+    document.addEventListener('keydown', function(e) {
+      const key = e.key.toLowerCase();
+      if (key === 'a') toggleInput('A');
+      if (key === 'b') toggleInput('B');
+      if (key === 'c') toggleInput('C');
+      if (key === 'd') toggleInput('D');
+    });
+
+    // Initialize
+    buildTruthTable();
+    updateAll();
+
+    console.log('🔌 4‑to‑16 Decoder Demo Ready — click A, B, C, D or press keys.');
+  })();
+</script>
+</body>
+</html>

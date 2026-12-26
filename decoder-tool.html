@@ -327,15 +327,19 @@
       }
     }
   </style>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Archivo+Black&family=Archivo:wght@400;500;600;700&family=JetBrains+Mono:wght@400;600&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="theme.css">
 </head>
-<body>
+<body data-tool="decoder">
 <div class="container">
   <div class="header">
     <h1>From 3‑to‑8 to 4‑to‑16: The Enable Trick</h1>
     <p class="subtitle">Two 3‑to‑8 decoders + one smart enable signal = one full 4‑to‑16 decoder</p>
     <div class="badge-row">
-      <span class="badge">Input A → chooses which decoder works</span>
-      <span class="badge">Inputs B, C, D → shared select lines</span>
+      <span class="badge">Input A chooses which decoder works</span>
+      <span class="badge">Inputs B, C, D shared select lines</span>
       <span class="badge active-badge" id="activeDecoderBadge">Decoder 0 active (Y0–Y7)</span>
     </div>
   </div>
@@ -568,13 +572,13 @@
           <text x="158" y="42" font-size="9" fill="#8b9bb4">Active wire</text>
         </g>
       </svg>
-      <p class="input-hint">👆 Click the <span>A</span>, <span>B</span>, <span>C</span>, <span>D</span> circles (or press those keys) to toggle values</p>
+      <p class="input-hint"> Click the <span>A</span>, <span>B</span>, <span>C</span>, <span>D</span> circles (or press those keys) to toggle values</p>
     </div>
 
     <!-- Info Panel -->
     <div class="info-panel">
       <div class="truth-table-wrap">
-        <h3>📋 4‑to‑16 Truth Table</h3>
+        <h3>4‑to‑16 Truth Table</h3>
         <table class="truth-table">
           <thead>
             <tr><th>A</th><th>B</th><th>C</th><th>D</th><th>Decoder</th><th class="col-out">Output</th></tr>
@@ -584,7 +588,7 @@
       </div>
 
       <div class="status-card" id="statusCard">
-        <h3>🔍 Live Status</h3>
+        <h3>Live Status</h3>
         <div class="status-row">
           <div class="status-dot wire-off" id="statusDotA"></div>
           <span class="status-label">A (Enable control)</span>
@@ -618,7 +622,7 @@
         </div>
         <hr />
         <div class="status-row">
-          <span class="status-label" style="font-weight:700;">🎯 Active Output</span>
+          <span class="status-label" style="font-weight:700;"> Active Output</span>
           <span class="status-value active-text" id="statusActiveOut" style="font-size:1.1rem;">Y0</span>
         </div>
       </div>
@@ -627,7 +631,7 @@
 
   <!-- “Dumb human” explanation box -->
   <div class="explain-box">
-    <h3>🧠 Explain like I’m a … curious human</h3>
+    <h3>How the enable trick works</h3>
     <p><strong>You have two 3‑to‑8 decoders.</strong> Each one can light up one of its 8 outputs when it’s <em>awake</em>. But we need to control 16 outputs. That’s where the <strong>enable pin</strong> becomes a magic switch.</p>
     <ul>
       <li><strong>Input A is the boss.</strong> It doesn’t directly pick an output – it chooses <em>which decoder is allowed to work</em>.</li>

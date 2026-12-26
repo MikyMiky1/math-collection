@@ -1,625 +1,124 @@
 <!DOCTYPE html>
 <html lang="en">
 <head>
-    <meta charset="UTF-8" />
-    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-    <title>Math Study Portfolio · Miky Mikx</title>
-    <link rel="preconnect" href="https://fonts.googleapis.com" />
-    <link href="https://fonts.googleapis.com/css2?family=Inter:opsz,wght@14..32,400;14..32,500;14..32,600;14..32,700;14..32,800&display=swap" rel="stylesheet" />
-    <style>
-        /* ── Reset & Base ── */
-        *,
-        *::before,
-        *::after {
-            margin: 0;
-            padding: 0;
-            box-sizing: border-box;
-        }
-        html {
-            scroll-behavior: smooth;
-        }
-        body {
-            font-family: 'Inter', -apple-system, BlinkMacSystemFont, sans-serif;
-            background: #080b14;
-            color: #e8edf5;
-            line-height: 1.6;
-            min-height: 100vh;
-            overflow-x: hidden;
-        }
-
-        /* ── Animated Mesh Background ── */
-        .bg-mesh {
-            position: fixed;
-            inset: 0;
-            z-index: -2;
-            background:
-                radial-gradient(ellipse at 20% 50%, rgba(79, 70, 229, 0.12) 0%, transparent 60%),
-                radial-gradient(ellipse at 80% 20%, rgba(6, 182, 212, 0.10) 0%, transparent 50%),
-                radial-gradient(ellipse at 50% 80%, rgba(139, 92, 246, 0.08) 0%, transparent 50%);
-            background-color: #080b14;
-        }
-        .bg-mesh::before {
-            content: '';
-            position: absolute;
-            inset: 0;
-            background-image:
-                linear-gradient(rgba(255, 255, 255, 0.015) 1px, transparent 1px),
-                linear-gradient(90deg, rgba(255, 255, 255, 0.015) 1px, transparent 1px);
-            background-size: 48px 48px;
-        }
-        .bg-mesh::after {
-            content: '';
-            position: absolute;
-            width: 600px;
-            height: 600px;
-            top: -200px;
-            right: -100px;
-            background: radial-gradient(circle, rgba(110, 231, 255, 0.06), transparent 70%);
-            filter: blur(80px);
-            animation: floatGlow 20s ease-in-out infinite alternate;
-        }
-
-        @keyframes floatGlow {
-            0% {
-                transform: translate(0, 0) scale(1);
-            }
-            50% {
-                transform: translate(-80px, 60px) scale(1.2);
-            }
-            100% {
-                transform: translate(60px, -40px) scale(0.9);
-            }
-        }
-
-        /* ── Container ── */
-        .container {
-            max-width: 1300px;
-            margin: 0 auto;
-            padding: 2rem 1.8rem 4rem;
-        }
-
-        /* ── Header / Hero ── */
-        .hero {
-            text-align: center;
-            padding: 3.5rem 1rem 2.5rem;
-            position: relative;
-        }
-        .hero .badge {
-            display: inline-block;
-            padding: 0.3rem 1rem;
-            border-radius: 40px;
-            font-size: 0.75rem;
-            font-weight: 600;
-            letter-spacing: 0.5px;
-            text-transform: uppercase;
-            background: rgba(79, 70, 229, 0.18);
-            color: #818cf8;
-            border: 1px solid rgba(79, 70, 229, 0.2);
-            margin-bottom: 1rem;
-        }
-        .hero h1 {
-            font-size: clamp(2.6rem, 6vw, 4.2rem);
-            font-weight: 800;
-            letter-spacing: -0.02em;
-            background: linear-gradient(135deg, #ffffff 0%, #818cf8 40%, #6ee7ff 80%);
-            -webkit-background-clip: text;
-            -webkit-text-fill-color: transparent;
-            background-clip: text;
-            margin-bottom: 0.6rem;
-        }
-        .hero p {
-            font-size: 1.15rem;
-            color: #9aaec9;
-            max-width: 640px;
-            margin: 0 auto 1.8rem;
-            font-weight: 400;
-        }
-        .hero .sub {
-            font-size: 0.95rem;
-            color: #6a7e9e;
-            border-top: 1px solid rgba(255, 255, 255, 0.05);
-            padding-top: 1.2rem;
-            max-width: 500px;
-            margin: 0 auto;
-        }
-        .hero .sub strong {
-            color: #c8d6e8;
-            font-weight: 600;
-        }
-
-        /* ── Stats Row ── */
-        .stats {
-            display: flex;
-            flex-wrap: wrap;
-            justify-content: center;
-            gap: 1.2rem 2.4rem;
-            margin: 2rem auto 2.8rem;
-            padding: 1.2rem 2rem;
-            background: rgba(255, 255, 255, 0.03);
-            border-radius: 60px;
-            border: 1px solid rgba(255, 255, 255, 0.05);
-            backdrop-filter: blur(8px);
-            max-width: 700px;
-        }
-        .stats .stat {
-            text-align: center;
-        }
-        .stats .stat .num {
-            font-size: 1.6rem;
-            font-weight: 700;
-            color: #fff;
-            display: block;
-            line-height: 1.2;
-        }
-        .stats .stat .label {
-            font-size: 0.75rem;
-            color: #7a8ea8;
-            text-transform: uppercase;
-            letter-spacing: 0.3px;
-        }
-
-        /* ── Section Title ── */
-        .section-title {
-            text-align: center;
-            font-size: 2rem;
-            font-weight: 700;
-            margin: 3rem 0 2rem;
-            letter-spacing: -0.01em;
-            color: #e8edf5;
-        }
-        .section-title span {
-            background: linear-gradient(135deg, #818cf8, #6ee7ff);
-            -webkit-background-clip: text;
-            -webkit-text-fill-color: transparent;
-            background-clip: text;
-        }
-
-        /* ── Course Grid ── */
-        .course-grid {
-            display: grid;
-            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
-            gap: 2rem;
-            margin-top: 1.5rem;
-        }
-
-        /* ── Course Card ── */
-        .course-card {
-            background: rgba(18, 24, 40, 0.85);
-            border-radius: 24px;
-            border: 1px solid rgba(255, 255, 255, 0.06);
-            padding: 2rem 1.8rem 1.8rem;
-            backdrop-filter: blur(12px);
-            transition: all 0.4s cubic-bezier(0.22, 1, 0.36, 1);
-            position: relative;
-            overflow: hidden;
-            display: flex;
-            flex-direction: column;
-            box-shadow: 0 8px 32px rgba(0, 0, 0, 0.35);
-        }
-        .course-card::before {
-            content: '';
-            position: absolute;
-            top: 0;
-            left: 0;
-            right: 0;
-            height: 3px;
-            background: var(--card-accent, linear-gradient(90deg, #4f46e5, #6ee7ff));
-            opacity: 0;
-            transition: opacity 0.5s ease;
-        }
-        .course-card:hover {
-            transform: translateY(-8px) scale(1.01);
-            border-color: rgba(255, 255, 255, 0.12);
-            box-shadow: 0 20px 48px rgba(0, 0, 0, 0.5), 0 0 40px rgba(var(--card-glow, 79, 70, 229), 0.08);
-        }
-        .course-card:hover::before {
-            opacity: 1;
-        }
-
-        .course-card .card-icon {
-            font-size: 2.8rem;
-            display: block;
-            margin-bottom: 0.6rem;
-        }
-        .course-card h3 {
-            font-size: 1.5rem;
-            font-weight: 700;
-            color: #fff;
-            margin-bottom: 0.3rem;
-            letter-spacing: -0.01em;
-        }
-        .course-card .course-code {
-            font-size: 0.8rem;
-            font-weight: 600;
-            color: var(--card-code, #818cf8);
-            text-transform: uppercase;
-            letter-spacing: 0.5px;
-            margin-bottom: 0.6rem;
-        }
-        .course-card p {
-            color: #b0c4dd;
-            font-size: 0.95rem;
-            line-height: 1.7;
-            flex: 1;
-            margin-bottom: 1.2rem;
-        }
-        .course-card .tags {
-            display: flex;
-            flex-wrap: wrap;
-            gap: 0.4rem;
-            margin-bottom: 1.2rem;
-        }
-        .course-card .tags .tag {
-            padding: 0.2rem 0.8rem;
-            border-radius: 20px;
-            font-size: 0.7rem;
-            font-weight: 600;
-            background: rgba(255, 255, 255, 0.06);
-            color: #b0c4dd;
-            border: 1px solid rgba(255, 255, 255, 0.06);
-        }
-        .course-card .btn-visit {
-            display: inline-flex;
-            align-items: center;
-            gap: 0.5rem;
-            padding: 0.6rem 1.6rem;
-            border-radius: 40px;
-            font-weight: 600;
-            font-size: 0.9rem;
-            color: #fff;
-            text-decoration: none;
-            background: var(--btn-bg, #4f46e5);
-            transition: all 0.3s ease;
-            border: 1px solid transparent;
-            align-self: flex-start;
-            margin-top: auto;
-        }
-        .course-card .btn-visit:hover {
-            transform: translateY(-2px);
-            box-shadow: 0 8px 24px rgba(var(--btn-glow, 79, 70, 229), 0.25);
-            background: var(--btn-hover, #6366f1);
-        }
-        .course-card .btn-visit .arrow {
-            transition: transform 0.3s ease;
-        }
-        .course-card .btn-visit:hover .arrow {
-            transform: translateX(4px);
-        }
-
-        /* ── Card Theme Overrides ── */
-        .card-calculus {
-            --card-accent: linear-gradient(90deg, #4f46e5, #06b6d4);
-            --card-code: #818cf8;
-            --card-glow: 79, 70, 229;
-            --btn-bg: #4f46e5;
-            --btn-hover: #6366f1;
-            --btn-glow: 79, 70, 229;
-        }
-        .card-linear {
-            --card-accent: linear-gradient(90deg, #6ee7ff, #8b5cf6);
-            --card-code: #6ee7ff;
-            --card-glow: 110, 231, 255;
-            --btn-bg: #8b5cf6;
-            --btn-hover: #a78bfa;
-            --btn-glow: 139, 92, 246;
-        }
-        .card-discrete {
-            --card-accent: linear-gradient(90deg, #ff44aa, #00f0ff);
-            --card-code: #ff44aa;
-            --card-glow: 255, 68, 170;
-            --btn-bg: #ff44aa;
-            --btn-hover: #ff6bb8;
-            --btn-glow: 255, 68, 170;
-        }
-        .card-decoder {
-            --card-accent: linear-gradient(90deg, #f5a623, #21c872);
-            --card-code: #21c872;
-            --card-glow: 33, 200, 114;
-            --btn-bg: #21c872;
-            --btn-hover: #2dd87b;
-            --btn-glow: 33, 200, 114;
-        }
-
-        /* ── Featured / About ── */
-        .about-card {
-            background: rgba(18, 24, 40, 0.6);
-            border-radius: 24px;
-            border: 1px solid rgba(255, 255, 255, 0.05);
-            padding: 2.2rem 2.5rem;
-            margin: 2.8rem 0 1.5rem;
-            backdrop-filter: blur(8px);
-            display: flex;
-            flex-wrap: wrap;
-            gap: 2rem;
-            align-items: center;
-            justify-content: space-between;
-        }
-        .about-card .about-text {
-            flex: 1;
-            min-width: 220px;
-        }
-        .about-card .about-text h3 {
-            font-size: 1.2rem;
-            font-weight: 600;
-            color: #fff;
-            margin-bottom: 0.3rem;
-        }
-        .about-card .about-text p {
-            color: #9aaec9;
-            font-size: 0.95rem;
-        }
-        .about-card .about-links {
-            display: flex;
-            gap: 1rem;
-            flex-wrap: wrap;
-        }
-        .about-card .about-links a {
-            color: #9aaec9;
-            text-decoration: none;
-            font-size: 0.9rem;
-            padding: 0.4rem 1rem;
-            border-radius: 40px;
-            border: 1px solid rgba(255, 255, 255, 0.06);
-            transition: all 0.3s ease;
-            display: flex;
-            align-items: center;
-            gap: 0.4rem;
-        }
-        .about-card .about-links a:hover {
-            color: #fff;
-            border-color: rgba(255, 255, 255, 0.15);
-            background: rgba(255, 255, 255, 0.04);
-        }
-
-        /* ── Footer ── */
-        .footer {
-            text-align: center;
-            padding: 3rem 1rem 1.5rem;
-            color: #5a6e8a;
-            font-size: 0.85rem;
-            border-top: 1px solid rgba(255, 255, 255, 0.04);
-            margin-top: 3rem;
-        }
-        .footer strong {
-            color: #9aaec9;
-        }
-        .footer .heart {
-            color: #ff44aa;
-        }
-
-        /* ── Responsive ── */
-        @media (max-width: 900px) {
-            .hero h1 {
-                font-size: 2.4rem;
-            }
-            .course-grid {
-                grid-template-columns: 1fr;
-                max-width: 560px;
-                margin-left: auto;
-                margin-right: auto;
-            }
-            .stats {
-                padding: 0.8rem 1.2rem;
-                gap: 0.8rem 1.6rem;
-                border-radius: 30px;
-            }
-            .about-card {
-                padding: 1.5rem 1.8rem;
-                flex-direction: column;
-                text-align: center;
-            }
-            .about-card .about-links {
-                justify-content: center;
-            }
-        }
-        @media (max-width: 500px) {
-            .container {
-                padding: 1rem 1rem 2rem;
-            }
-            .hero h1 {
-                font-size: 1.8rem;
-            }
-            .hero p {
-                font-size: 1rem;
-            }
-            .course-card {
-                padding: 1.4rem 1.2rem;
-            }
-            .stats .stat .num {
-                font-size: 1.2rem;
-            }
-            .section-title {
-                font-size: 1.5rem;
-            }
-        }
-
-        /* ── Utilities ── */
-        .fade-in {
-            animation: fadeUp 0.8s ease forwards;
-            opacity: 0;
-        }
-        .fade-in:nth-child(1) { animation-delay: 0.05s; }
-        .fade-in:nth-child(2) { animation-delay: 0.15s; }
-        .fade-in:nth-child(3) { animation-delay: 0.25s; }
-        .fade-in:nth-child(4) { animation-delay: 0.35s; }
-        @keyframes fadeUp {
-            0% { opacity: 0; transform: translateY(30px); }
-            100% { opacity: 1; transform: translateY(0); }
-        }
-
-        .glow-line {
-            width: 60px;
-            height: 3px;
-            border-radius: 4px;
-            background: linear-gradient(90deg, #4f46e5, #6ee7ff);
-            margin: 0.5rem auto 0;
-        }
-    </style>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>math collection</title>
+<meta name="description" content="Four study tools: calculus through a car analogy, linear algebra with 3D matrix visualisers, discrete math with a truth table generator, and a 4-to-16 decoder you can click through.">
+<meta name="author" content="Miky Mikx">
+<meta name="theme-color" content="#fff6e8">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Archivo+Black&family=Archivo:wght@400;500;600;700&family=JetBrains+Mono:wght@400;600&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="theme.css">
 </head>
-<body>
+<body class="home">
+<div class="grid" aria-hidden="true"></div>
 
-    <div class="bg-mesh"></div>
+<header class="bar">
+  <a class="mark" href="index.html">math collection</a>
+  <span class="bar-meta">four tools · one html file each · no account</span>
+</header>
 
-    <div class="container">
+<main class="wrap">
 
-        <!-- ═══ HERO ═══ -->
-        <header class="hero fade-in">
-            <div class="badge">📐 Study Tools Portfolio</div>
-            <h1>From Calculus to&nbsp;Digital Logic</h1>
-            <p>
-                Four complete, interactive study guides built with <strong>plain English</strong>,
-                real‑world analogies, and hands‑on tools — crafted to help myself and my friends
-                master tough math and logic subjects.
-            </p>
-            <div class="stats">
-                <div class="stat">
-                    <span class="num">4</span>
-                    <span class="label">Study Tools</span>
-                </div>
-                <div class="stat">
-                    <span class="num">30+</span>
-                    <span class="label">Interactive Components</span>
-                </div>
-                <div class="stat">
-                    <span class="num">🚀</span>
-                    <span class="label">Skills Improved</span>
-                </div>
-            </div>
-            <div class="sub">
-                Built with ❤️ by <strong>Miky Mikx</strong> · <span style="color:#5a6e8a;">For students, by a student</span>
-            </div>
-        </header>
+  <section class="intro">
+    <h1>Calculus, matrices, logic, and a <mark>decoder</mark>.</h1>
+    <p class="lede">
+      Four study tools I built for my own courses, then handed to friends who were
+      failing the same ones. Every tool is a single page with no login and no build
+      step: open it and it works, including offline.
+    </p>
+  </section>
 
-        <!-- ═══ COURSES ═══ -->
-        <h2 class="section-title fade-in"><span>Explore the Tools</span></h2>
-        <div class="course-grid">
+  <section class="tools">
 
-            <!-- ── Calculus ── -->
-            <div class="course-card card-calculus fade-in">
-                <span class="card-icon">🚗</span>
-                <h3>Calculus from the Ground Up</h3>
-                <div class="course-code">Calculus I · Car Analogy</div>
-                <p>
-                    A beginner-friendly guide to derivatives, integrals, limits, and the chain rule.
-                    Everything explained using the <strong>driving a car</strong> analogy, with
-                    interactive graphs and built-in quizzes.
-                </p>
-                <div class="tags">
-                    <span class="tag">Derivatives</span>
-                    <span class="tag">Integrals</span>
-                    <span class="tag">Limits</span>
-                    <span class="tag">🚗 Analogy</span>
-                </div>
-                <a href="calculus.html" class="btn-visit">
-                    Visit Tool <span class="arrow">→</span>
-                </a>
-            </div>
+    <a class="tool" href="calculus.html" style="--accent:var(--orange)">
+      <span class="tool-block">calc</span>
+      <div>
+        <h2>Calculus from the ground up</h2>
+        <p>
+          Derivatives, integrals, limits and the chain rule, all explained through one
+          car analogy: position, speed, acceleration. The graphs move when you drag them,
+          and each section ends with questions you answer in place.
+        </p>
+        <ul class="tool-facts">
+          <li>derivatives</li>
+          <li>integrals</li>
+          <li>limits</li>
+          <li>chain rule</li>
+          <li>quizzes</li>
+        </ul>
+        <span class="go">Open the calculus tool</span>
+      </div>
+    </a>
 
-            <!-- ── Linear Algebra ── -->
-            <div class="course-card card-linear fade-in">
-                <span class="card-icon">◈</span>
-                <h3>Linear Algebra &amp; Applications</h3>
-                <div class="course-code">Matrices · Eigenvalues · 3D Visualizers</div>
-                <p>
-                    Cover matrix fundamentals, determinants, inverses, vector spaces, and eigenvalues.
-                    Includes <strong>3D Three.js visualizers</strong> and a step-by-step matrix calculator
-                    for hands-on learning.
-                </p>
-                <div class="tags">
-                    <span class="tag">Matrices</span>
-                    <span class="tag">Determinants</span>
-                    <span class="tag">Eigenvalues</span>
-                    <span class="tag">3D Visuals</span>
-                </div>
-                <a href="linear-algebra.html" class="btn-visit">
-                    Visit Tool <span class="arrow">→</span>
-                </a>
-            </div>
+    <a class="tool" href="linear-algebra.html" style="--accent:var(--cyan)">
+      <span class="tool-block">linalg</span>
+      <div>
+        <h2>Linear algebra, in 3D</h2>
+        <p>
+          Matrices, determinants, inverses, vector spaces and eigenvalues, with the
+          transformations drawn in 3D so you can see what a matrix does to a shape.
+          A matrix calculator walks the working instead of only giving the answer.
+        </p>
+        <ul class="tool-facts">
+          <li>matrices</li>
+          <li>determinants</li>
+          <li>eigenvalues</li>
+          <li>3D transforms</li>
+          <li>worked steps</li>
+        </ul>
+        <span class="go">Open the linear algebra tool</span>
+      </div>
+    </a>
 
-            <!-- ── Discrete Math ── -->
-            <div class="course-card card-discrete fade-in">
-                <span class="card-icon">🔗</span>
-                <h3>Discrete Mathematics &amp; Graph Theory</h3>
-                <div class="course-code">Logic · Sets · Graphs · Algorithms</div>
-                <p>
-                    A complete interactive study guide covering propositional logic, set theory,
-                    functions, sequences, graph theory, and algorithms with live sorting visualizers
-                    and a truth table generator.
-                </p>
-                <div class="tags">
-                    <span class="tag">Logic</span>
-                    <span class="tag">Set Theory</span>
-                    <span class="tag">Graph Theory</span>
-                    <span class="tag">Algorithms</span>
-                </div>
-                <a href="discrete-math.html" class="btn-visit">
-                    Visit Tool <span class="arrow">→</span>
-                </a>
-            </div>
+    <a class="tool" href="discrete-math.html" style="--accent:var(--magenta)">
+      <span class="tool-block">discrete</span>
+      <div>
+        <h2>Discrete math and graphs</h2>
+        <p>
+          Propositional logic, sets, functions, sequences, graph theory and algorithms.
+          The truth table generator fills itself in as you type, and the sorting
+          visualisers run on whatever list you give them.
+        </p>
+        <ul class="tool-facts">
+          <li>logic</li>
+          <li>sets</li>
+          <li>graph theory</li>
+          <li>truth tables</li>
+          <li>sorting</li>
+        </ul>
+        <span class="go">Open the discrete math tool</span>
+      </div>
+    </a>
 
-            <!-- ── Decoder Tool ── -->
-            <div class="course-card card-decoder fade-in">
-                <span class="card-icon">🔢</span>
-                <h3>4‑to‑16 Decoder Demo</h3>
-                <div class="course-code">Digital Logic · Interactive SVG</div>
-                <p>
-                    An interactive visual walkthrough of building a 4‑to‑16 decoder using two
-                    3‑to‑8 decoders. Click the input circles to see the <strong>enable pin magic</strong>
-                    in real-time.
-                </p>
-                <div class="tags">
-                    <span class="tag">Digital Logic</span>
-                    <span class="tag">Decoders</span>
-                    <span class="tag">Interactive SVG</span>
-                </div>
-                <a href="decoder-tool.html" class="btn-visit">
-                    Visit Tool <span class="arrow">→</span>
-                </a>
-            </div>
+    <a class="tool" href="decoder-tool.html" style="--accent:var(--yellow)">
+      <span class="tool-block">4→16</span>
+      <div>
+        <h2>A 4-to-16 decoder, built from two 3-to-8s</h2>
+        <p>
+          The digital logic lab, made clickable. Set the four inputs and watch which
+          output line lights up, and see why the enable pin has to be inverted on one
+          of the two halves.
+        </p>
+        <ul class="tool-facts">
+          <li>digital logic</li>
+          <li>decoders</li>
+          <li>enable pins</li>
+          <li>interactive svg</li>
+        </ul>
+        <span class="go">Open the decoder</span>
+      </div>
+    </a>
 
-        </div>
+  </section>
+</main>
 
-        <!-- ═══ ABOUT / CONNECT ═══ -->
-        <div class="about-card fade-in">
-            <div class="about-text">
-                <h3>👋 About This Portfolio</h3>
-                <p>
-                    These four tools were built as <strong>interactive study aids</strong> for
-                    university-level math and logic. Each one is self-contained, visually distinct,
-                    and packed with features to make learning feel like a conversation.
-                    I built them to help my friends study, and ended up sharpening my own skills in the process.
-                </p>
-            </div>
-            <div class="about-links">
-                <a href="calculus.html" title="Calculus">🚗 Calculus</a>
-                <a href="linear-algebra.html" title="Linear Algebra">◈ Linear Algebra</a>
-                <a href="discrete-math.html" title="Discrete Math">🔗 Discrete Math</a>
-                <a href="decoder-tool.html" title="Decoder">🔢 Decoder</a>
-                <a href="#" style="border-color:transparent;gap:0.2rem;">✨ All</a>
-            </div>
-        </div>
-
-        <!-- ═══ FOOTER ═══ -->
-        <footer class="footer">
-            <p>
-                Made with <span class="heart">❤️</span> by <strong>Miky Mikx</strong> ·
-                <span style="color:#5a6e8a;">Calculus · Linear Algebra · Discrete Math · Digital Logic</span>
-            </p>
-            <p style="margin-top:0.4rem;font-size:0.75rem;color:#4a5e7a;">
-                Each tool is a complete standalone HTML file — open any one to dive in.
-            </p>
-        </footer>
-
-    </div>
-
-    <script>
-        (function() {
-            document.querySelectorAll('.fade-in').forEach(el => {
-                el.style.animationPlayState = 'running';
-            });
-            console.log('🚀 Study Portfolio ready — explore the tools!');
-        })();
-    </script>
+<footer class="wrap foot">
+  <span>Made by <a href="https://github.com/MikyMiky1" rel="noopener">MikyMikx</a></span>
+  <span>calculus · linear algebra · discrete math · digital logic</span>
+</footer>
 
 </body>
 </html>

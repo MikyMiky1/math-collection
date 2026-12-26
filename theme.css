@@ -1,0 +1,463 @@
+/* ============================================================
+   math collection — one system for all five pages
+   Paper ground, ink text, flat accents, hard black rules.
+   No gradient text, no glow, no pill badges, no frosted glass.
+   Loaded last on the four tool pages, so it wins ties.
+   ============================================================ */
+
+:root {
+  --paper: #fff6e8;
+  --panel: #fffdf7;
+  --ink: #100e12;
+  --ink-soft: #2b2530;
+  --muted: #6b6270;
+  --rule: #100e12;
+
+  --magenta: #ff1f8f;
+  --cyan: #00d9ff;
+  --yellow: #ffd400;
+  --orange: #ff6a00;
+  --green: #00c46a;
+
+  --accent: var(--magenta);
+
+  --display: "Archivo Black", "Helvetica Neue", Arial, sans-serif;
+  --font: "Archivo", "Helvetica Neue", Arial, sans-serif;
+  --mono: "JetBrains Mono", ui-monospace, Menlo, Consolas, monospace;
+
+  --shadow-1: 4px 4px 0 var(--ink);
+  --shadow-2: 8px 8px 0 var(--ink);
+  --r: 10px;
+}
+
+*, *::before, *::after { box-sizing: border-box; }
+
+html { -webkit-text-size-adjust: 100%; }
+
+body.home {
+  margin: 0;
+  background: var(--paper);
+  color: var(--ink);
+  font-family: var(--font);
+  font-size: 17px;
+  line-height: 1.6;
+  overflow-x: hidden;
+}
+
+/* graph paper ground */
+.grid {
+  position: fixed;
+  inset: 0;
+  z-index: -1;
+  pointer-events: none;
+  background-image:
+    linear-gradient(rgba(16, 14, 18, .07) 1px, transparent 1px),
+    linear-gradient(90deg, rgba(16, 14, 18, .07) 1px, transparent 1px);
+  background-size: 32px 32px;
+}
+
+a { color: inherit; }
+
+body.home h1, body.home h2, body.home h3 {
+  font-family: var(--display);
+  font-weight: 400;
+  letter-spacing: -.015em;
+  line-height: 1.06;
+  margin: 0;
+  text-wrap: balance;
+  color: var(--ink);
+}
+
+/* ---------- bar ---------- */
+.bar {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 16px;
+  padding: 14px clamp(16px, 4vw, 40px);
+  border-bottom: 2px solid var(--rule);
+  background: var(--paper);
+}
+.mark {
+  font-family: var(--display);
+  font-size: 17px;
+  letter-spacing: -.02em;
+  text-decoration: none;
+  color: var(--ink);
+  display: inline-flex;
+  align-items: center;
+  gap: 10px;
+}
+.mark::before {
+  content: "";
+  width: 12px; height: 12px;
+  background: var(--accent);
+  border: 2px solid var(--ink);
+  box-shadow: 2px 2px 0 var(--ink);
+}
+.bar-meta {
+  font-family: var(--mono);
+  font-size: 11.5px;
+  letter-spacing: .02em;
+  color: var(--muted);
+}
+
+/* ---------- layout ---------- */
+.wrap {
+  width: min(1080px, 100% - 2 * clamp(16px, 4vw, 40px));
+  margin: 0 auto;
+}
+
+/* ---------- intro ---------- */
+.intro {
+  padding: clamp(40px, 7vw, 84px) 0 clamp(28px, 4vw, 44px);
+  border-bottom: 2px solid var(--rule);
+}
+.intro h1 {
+  font-size: clamp(38px, 7vw, 76px);
+  max-width: 16ch;
+}
+.intro h1 mark {
+  background: var(--accent);
+  color: var(--ink);
+  padding: 0 .1em;
+  box-decoration-break: clone;
+  -webkit-box-decoration-break: clone;
+}
+.lede {
+  margin: 22px 0 0;
+  max-width: 62ch;
+  font-size: clamp(17px, 2vw, 19.5px);
+  color: var(--ink-soft);
+}
+
+/* ---------- tool rows ---------- */
+.tools { padding: clamp(16px, 3vw, 28px) 0 0; }
+
+.tool {
+  display: grid;
+  grid-template-columns: 180px 1fr;
+  gap: clamp(18px, 3vw, 34px);
+  align-items: start;
+  padding: clamp(24px, 3.4vw, 36px) 0;
+  border-bottom: 2px solid var(--rule);
+  text-decoration: none;
+  color: inherit;
+}
+.tool:last-of-type { border-bottom: 0; }
+
+.tool-block {
+  display: grid;
+  place-items: center;
+  aspect-ratio: 1 / 1;
+  background: var(--accent);
+  border: 2px solid var(--ink);
+  border-radius: var(--r);
+  box-shadow: var(--shadow-2);
+  color: var(--ink);
+  font-family: var(--display);
+  font-size: clamp(22px, 2.6vw, 30px);
+  line-height: .95;
+  text-align: center;
+  padding: 8px;
+  transition: transform .16s ease, box-shadow .16s ease;
+}
+.tool:hover .tool-block,
+.tool:focus-visible .tool-block {
+  transform: translate(-2px, -2px);
+  box-shadow: 10px 10px 0 var(--ink);
+}
+
+.tool h2 {
+  font-size: clamp(24px, 3.2vw, 33px);
+  margin-bottom: 10px;
+}
+.tool p { margin: 0 0 14px; color: var(--ink-soft); max-width: 60ch; }
+
+.tool-facts {
+  list-style: none;
+  margin: 0 0 16px;
+  padding: 0;
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px 0;
+  font-family: var(--mono);
+  font-size: 12.5px;
+  color: var(--muted);
+}
+.tool-facts li { display: flex; align-items: center; }
+.tool-facts li + li::before {
+  content: "";
+  width: 1px; height: 12px;
+  background: rgba(16, 14, 18, .28);
+  margin: 0 12px;
+}
+
+.go {
+  display: inline-flex;
+  align-items: center;
+  gap: 10px;
+  font-family: var(--mono);
+  font-size: 13.5px;
+  font-weight: 600;
+  padding: 10px 16px;
+  border: 2px solid var(--ink);
+  border-radius: 4px;
+  color: var(--ink);
+  background: transparent;
+  transition: background .16s ease, color .16s ease, box-shadow .16s ease;
+}
+.tool:hover .go,
+.tool:focus-visible .go {
+  background: var(--accent);
+  box-shadow: var(--shadow-1);
+}
+.go::after { content: "→"; }
+
+/* ---------- footer ---------- */
+.foot {
+  border-top: 2px solid var(--rule);
+  padding: 26px 0 44px;
+  font-family: var(--mono);
+  font-size: 12.5px;
+  color: var(--muted);
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px 18px;
+  justify-content: space-between;
+}
+.foot a { color: var(--ink); text-decoration: none; border-bottom: 2px solid var(--accent); }
+
+/* ============================================================
+   shared frame for the four tool pages
+   The page keeps its own ground and text colours (they are readable
+   in their own scheme); this owns type, accents, controls and the
+   removal of the gradient/glow/pill layer.
+   ============================================================ */
+
+body[data-tool="calc"]     { --accent: var(--orange); }
+body[data-tool="linalg"]   { --accent: var(--cyan); }
+body[data-tool="discrete"] { --accent: var(--magenta); }
+body[data-tool="decoder"]  { --accent: var(--yellow); }
+
+body[data-tool] { font-family: var(--font); }
+
+body[data-tool] h1,
+body[data-tool] h2,
+body[data-tool] h3,
+body[data-tool] h4 {
+  font-family: var(--display) !important;
+  font-weight: 400 !important;
+  letter-spacing: -.015em !important;
+  background-image: none !important;
+  -webkit-background-clip: border-box !important;
+  background-clip: border-box !important;
+  -webkit-text-fill-color: currentColor !important;
+  text-shadow: none !important;
+}
+body[data-tool] h1 { line-height: 1.06 !important; }
+
+/* headings keep their own colour but never a gradient fill */
+body[data-tool] .logo,
+body[data-tool] .brand,
+body[data-tool] .logo span { font-family: var(--display) !important; }
+
+/* ---------- top bar ---------- */
+.navbar,
+#main-header {
+  position: sticky;
+  top: 0;
+  z-index: 60;
+  backdrop-filter: none !important;
+  -webkit-backdrop-filter: none !important;
+  box-shadow: none !important;
+  border-bottom: 2px solid currentColor !important;
+  border-image: none !important;
+}
+.navbar nav, #main-nav ul {
+  display: flex !important;
+  flex-wrap: wrap;
+  gap: 2px 14px;
+  align-items: center;
+  list-style: none;
+  margin: 0;
+  padding: 0;
+}
+.navbar nav a, #main-nav a {
+  font-family: var(--mono) !important;
+  font-size: 11.5px !important;
+  letter-spacing: 0 !important;
+  text-transform: none !important;
+  white-space: nowrap;
+  text-decoration: none !important;
+  border-bottom: 2px solid transparent;
+  padding: 3px 0 !important;
+}
+.navbar nav a:hover, #main-nav a:hover { border-bottom-color: var(--accent); }
+.dark-toggle {
+  font-family: var(--mono) !important;
+  font-size: 11.5px !important;
+  background: transparent !important;
+  border: 1.5px solid currentColor !important;
+  border-radius: 4px !important;
+  padding: 3px 9px !important;
+  box-shadow: none !important;
+  cursor: pointer;
+  opacity: .7;
+}
+
+/* ---------- hero band: flat accent, left aligned ---------- */
+.hero {
+  background: var(--accent) !important;
+  background-image: none !important;
+  color: #100e12 !important;
+  border-bottom: 2px solid #100e12;
+  border-image: none !important;
+  text-align: left !important;
+  padding: clamp(30px, 5vw, 52px) clamp(18px, 5vw, 44px) clamp(26px, 4vw, 40px) !important;
+}
+.hero::after, .hero::before { display: none !important; }
+.hero h1 {
+  color: #100e12 !important;
+  font-size: clamp(30px, 4.8vw, 48px) !important;
+  max-width: 24ch;
+  margin: 0 0 12px !important;
+}
+.hero p, .hero .subtitle {
+  color: #241a10 !important;
+  opacity: 1 !important;
+  max-width: 62ch !important;
+  margin: 0 0 16px !important;
+  font-size: 17px !important;
+}
+.hero .car-emoji, .hero .hero-emoji { display: none !important; }
+.hero .badge-row { justify-content: flex-start !important; }
+
+.badge-row { display: flex; flex-wrap: wrap; gap: 8px; }
+.badge-row .badge, .tag, .pill, .chip {
+  background: transparent !important;
+  border: 1.5px solid currentColor !important;
+  border-radius: 4px !important;
+  font-family: var(--mono) !important;
+  font-size: 11.5px !important;
+  padding: 4px 9px !important;
+  box-shadow: none !important;
+}
+.hero .badge { color: #100e12 !important; border-color: #100e12 !important; }
+
+/* ---------- surfaces: no glow, no rainbow border, no double shadow ---------- */
+body[data-tool] .card,
+body[data-tool] .lesson,
+body[data-tool] .mini-card,
+body[data-tool] .diagram-panel,
+body[data-tool] .note,
+body[data-tool] .callout {
+  border-image: none !important;
+  box-shadow: none !important;
+  backdrop-filter: none !important;
+  -webkit-backdrop-filter: none !important;
+}
+body[data-tool] .btn,
+body[data-tool] .btn-primary,
+body[data-tool] button,
+body[data-tool] .try-tools-link {
+  border-radius: 4px !important;
+  box-shadow: none !important;
+  font-family: var(--mono) !important;
+}
+body[data-tool] code,
+body[data-tool] pre,
+body[data-tool] kbd {
+  font-family: var(--mono) !important;
+}
+body[data-tool] .try-tools-link { border: 1.5px solid currentColor !important; padding: 8px 14px !important; }
+
+@media (max-width: 720px) {
+  .hero { padding-left: 18px !important; padding-right: 18px !important; }
+  .navbar nav, #main-nav ul { gap: 2px 10px; }
+}
+
+/* ---------- batch 2: specific tells ---------- */
+
+/* hero interior must read as ink on the accent band */
+.hero .mini-card,
+.hero .mini-card *,
+.hero .icon-num,
+.hero .hero-grid * {
+  color: #100e12 !important;
+  -webkit-text-fill-color: #100e12 !important;
+  background-image: none !important;
+  box-shadow: none !important;
+}
+.hero .mini-card {
+  background: rgba(16, 14, 18, .07) !important;
+  border: 1.5px solid rgba(16, 14, 18, .35) !important;
+  border-radius: 6px !important;
+}
+.hero .icon-num { font-family: var(--display) !important; }
+
+/* no gradient wordmarks or bullet glyphs */
+body[data-tool] .logo,
+body[data-tool] .logo span,
+body[data-tool] .brand {
+  background-image: none !important;
+  -webkit-text-fill-color: currentColor !important;
+}
+body[data-tool] section h2::before { content: none !important; }
+
+/* one accent rule instead of a rainbow stripe */
+body[data-tool] .card::before {
+  background: var(--accent) !important;
+  background-image: none !important;
+}
+body[data-tool] #main-header::before {
+  background: var(--accent) !important;
+  background-image: none !important;
+}
+
+/* calculus: pastel formula tints become one neutral panel with an accent rule */
+body[data-tool="calc"] .formula-box,
+body[data-tool="calc"] .formula-box.blue,
+body[data-tool="calc"] .formula-box.green,
+body[data-tool="calc"] body.dark .formula-box {
+  background: rgba(127, 127, 127, .10) !important;
+  border-left-color: var(--accent) !important;
+  border-radius: 0 6px 6px 0 !important;
+  color: inherit !important;
+}
+body[data-tool="calc"] .lesson-header .lesson-num {
+  background: #100e12 !important;
+  color: #fff6e8 !important;
+}
+body[data-tool="calc"] #formula-trigger {
+  background: var(--accent) !important;
+  color: #100e12 !important;
+  border-radius: 8px !important;
+  box-shadow: var(--shadow-1) !important;
+}
+
+/* ---------- batch 3: contrast nits ---------- */
+body[data-tool="calc"] .lesson h3,
+body[data-tool="calc"] .lesson h4 { color: inherit !important; }
+
+.hero .try-tools-link,
+.hero .try-tools-link:hover {
+  color: #100e12 !important;
+  border: 1.5px solid #100e12 !important;
+  background: transparent !important;
+  box-shadow: none !important;
+}
+.sidebar nav a.active,
+.sidebar nav a.tools-link {
+  border-color: var(--accent) !important;
+  color: #fff6e8 !important;
+  background: transparent !important;
+}
+
+@media (max-width: 720px) {
+  .tool { grid-template-columns: 1fr !important; }
+  .tool-block { width: 96px; height: 96px; aspect-ratio: auto; font-size: 17px; }
+  .bar-meta { display: none; }
+  .intro h1 { font-size: clamp(32px, 10vw, 44px); }
+  body[data-tool] .sidebar { position: static !important; width: auto !important; }
+}

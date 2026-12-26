@@ -3,7 +3,7 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>CF123 - Discrete Mathematics & Graph Theory</title>
+    <title>Discrete mathematics and graph theory</title>
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&display=swap" rel="stylesheet">
     <script>
@@ -690,43 +690,47 @@
             }
         }
     </style>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Archivo+Black&family=Archivo:wght@400;500;600;700&family=JetBrains+Mono:wght@400;600&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="theme.css">
 </head>
-<body>
+<body data-tool="discrete">
     <div class="background-grid"></div>
     <aside class="sidebar">
-        <div class="logo">CF123<span>Discrete Mathematics</span></div>
+        <a class="logo" href="index.html">discrete math<span>graph theory</span></a>
         <nav>
-            <a href="#home">🏠 Home</a>
-            <a href="#logic">🧠 Logic & Proofs</a>
-            <a href="#sets">📐 Set Theory</a>
-            <a href="#functions">⚡ Functions</a>
-            <a href="#algorithms">🔢 Algorithms</a>
-            <a href="#graphs">🔗 Graph Theory</a>
-            <a href="#tools" class="tools-link">🛠️ Interactive Tools</a>
-            <a href="#mistakes">⚠️ Common Mistakes</a>
-            <a href="#practice">📝 Practice Problems</a>
-            <a href="#solutions">📚 All Solutions</a>
-            <a href="#faq">❓ FAQ</a>
+            <a href="#home">Home</a>
+            <a href="#logic">Logic & Proofs</a>
+            <a href="#sets">Set Theory</a>
+            <a href="#functions">Functions</a>
+            <a href="#algorithms">Algorithms</a>
+            <a href="#graphs">Graph Theory</a>
+            <a href="#tools" class="tools-link">Interactive Tools</a>
+            <a href="#mistakes">Common Mistakes</a>
+            <a href="#practice">Practice Problems</a>
+            <a href="#solutions">All Solutions</a>
+            <a href="#faq">FAQ</a>
         </nav>
     </aside>
 
     <main>
         <!-- HOME -->
         <section id="home" class="card hero">
-            <h1>CF123 Discrete Mathematics &amp; Graph Theory</h1>
-            <p>A complete interactive study guide — with detailed explanations, worked examples, and hands‑on tools. Covers <strong>Sheets 1–11</strong>: logic, proofs, set theory, functions, sequences, algorithms, and graph theory. Everything is explained as if we're sitting together with a whiteboard.</p>
+            <h1>Discrete mathematics and graph theory</h1>
+            <p>Every sheet from the course, worked out in full: logic, proofs, set theory, functions, sequences, algorithms and graph theory. Written the way I would explain it to a friend at a whiteboard, with the mistakes I actually made marked where they happen.</p>
             <div class="hero-grid">
                 <div class="mini-card"><span class="icon-num">11</span>Sheets Covered</div>
                 <div class="mini-card"><span class="icon-num">100+</span>Problems</div>
-                <div class="mini-card"><span class="icon-num">📝</span>Detailed Solutions</div>
-                <div class="mini-card"><span class="icon-num">🛠️</span>Interactive Tools</div>
+                <div class="mini-card"><span class="icon-num">all</span>Problems Solved</div>
+                <div class="mini-card"><span class="icon-num">7</span>Interactive Tools</div>
             </div>
-            <a href="#tools" class="try-tools-link" style="margin-top:18px;">🛠️ Jump to Interactive Tools →</a>
+            <a href="#tools" class="try-tools-link" style="margin-top:18px;">Jump to the interactive tools</a>
         </section>
 
         <!-- LOGIC & PROOFS -->
         <section id="logic" class="card">
-            <h2>🧠 Logic &amp; Proofs</h2>
+            <h2>Logic &amp; Proofs</h2>
             <p>Think of a <strong>proposition</strong> like a light switch — it's either <strong>ON (true)</strong> or <strong>OFF (false)</strong>, never "maybe," never a question, never a command.</p>
 
             <h3>What is a Proposition?</h3>
@@ -740,30 +744,30 @@
             </table>
 
             <div class="info-box">
-                <strong>💡 Key Test:</strong> If you can ask "Is this statement true or false?" and get a definitive answer (even if you don't know which one), it's a proposition. "Aliens exist" IS a proposition — we just don't know its truth value yet.
+                <strong> Key Test:</strong> If you can ask "Is this statement true or false?" and get a definitive answer (even if you don't know which one), it's a proposition. "Aliens exist" IS a proposition — we just don't know its truth value yet.
             </div>
 
             <p><strong>Negation (¬):</strong> Flips the truth. If p = "It is raining," then ¬p = "It is NOT raining." If p is true, ¬p is false — always.</p>
 
             <div class="deep-dive-box">
-                <h4>🔬 Double Negation Deep Dive</h4>
+                <h4>Double Negation Deep Dive</h4>
                 <p>¬(¬p) ≡ p. "It is NOT true that it is NOT raining" simply means "It IS raining." Two negatives cancel out — just like in English, though English can be trickier ("I don't not like it" = "I like it"). In formal logic, double negation always simplifies to the original proposition.</p>
             </div>
 
             <h3>Logical Connectives</h3>
             <p><span class="tag tag-cyan">AND (∧)</span> True <strong>only when both parts</strong> are true. Like needing both your ticket AND ID to enter a movie.<br>
                 <span class="tag tag-pink">OR (∨)</span> True when <strong>at least one part</strong> is true (inclusive or).<br>
-                <span class="tag tag-gold">IF‑THEN (→)</span> A promise: "If p then q" is <strong>false only when p is true and q is false</strong>. If p is false, the promise is vacuously true — you can't break a promise that never got triggered.<br>
-                <span class="tag tag-green">BICONDITIONAL (↔)</span> "p if and only if q" — both must have the same truth value.</p>
+                <span class="tag tag-gold">IF‑THEN ()</span> A promise: "If p then q" is <strong>false only when p is true and q is false</strong>. If p is false, the promise is vacuously true — you can't break a promise that never got triggered.<br>
+                <span class="tag tag-green">BICONDITIONAL ()</span> "p if and only if q" — both must have the same truth value.</p>
 
             <div class="walkthrough-box">
-                <h4>📋 Understanding Implication (→) — The "Broken Promise" Intuition</h4>
-                <p>Think of p→q as a <strong>contract</strong>: "If it rains (p), I will bring an umbrella (q)."</p>
+                <h4>Understanding Implication () — The "Broken Promise" Intuition</h4>
+                <p>Think of pq as a <strong>contract</strong>: "If it rains (p), I will bring an umbrella (q)."</p>
                 <ul>
-                    <li><strong>Rains + Umbrella = ✅</strong> Contract fulfilled.</li>
-                    <li><strong>Rains + No Umbrella = ❌</strong> Contract BROKEN — this is the ONLY false case.</li>
-                    <li><strong>No Rain + Umbrella = ✅</strong> Contract not triggered, no violation.</li>
-                    <li><strong>No Rain + No Umbrella = ✅</strong> Contract not triggered, still fine.</li>
+                    <li><strong>Rains + Umbrella = </strong> Contract fulfilled.</li>
+                    <li><strong>Rains + No Umbrella = </strong> Contract BROKEN — this is the ONLY false case.</li>
+                    <li><strong>No Rain + Umbrella = </strong> Contract not triggered, no violation.</li>
+                    <li><strong>No Rain + No Umbrella = </strong> Contract not triggered, still fine.</li>
                 </ul>
                 <p>The last two cases are <strong>vacuously true</strong> — the "if" part never happened, so the promise wasn't tested.</p>
             </div>
@@ -776,7 +780,7 @@
                 <tr><td>F</td><td>T</td><td>T</td><td>F</td><td>F</td></tr>
                 <tr><td>F</td><td>F</td><td>F</td><td>F</td><td>T</td></tr>
             </table>
-            <p><strong>Key insight:</strong> The only way p→q is <strong>false</strong> is when the promise is broken: p=true but q=false. When p is false (bottom two rows), the implication is automatically true.</p>
+            <p><strong>Key insight:</strong> The only way pq is <strong>false</strong> is when the promise is broken: p=true but q=false. When p is false (bottom two rows), the implication is automatically true.</p>
 
             <h3>De Morgan's Laws</h3>
             <p>These help you move a NOT inside parentheses:</p>
@@ -785,14 +789,14 @@
                 <li><strong>¬(p ∨ q) ≡ ¬p ∧ ¬q</strong> — "I do NOT have a cat or a dog" = "I don't have a cat AND I don't have a dog."</li>
             </ul>
             <div class="memory-aid">
-                <strong>🧠 Memory Trick:</strong> De Morgan says: "Break the line, change the sign." The negation bar "breaks" and the connective flips (AND↔OR). Like a seesaw — push NOT through, and everything toggles.
+                <strong> Memory Trick:</strong> De Morgan says: "Break the line, change the sign." The negation bar "breaks" and the connective flips (ANDOR). Like a seesaw — push NOT through, and everything toggles.
             </div>
 
             <h3>Tautology</h3>
             <p>A statement that is <strong>ALWAYS true</strong> no matter what. Example: <strong>p ∨ ¬p</strong> — "Either it's raining or it's not raining." Can't be false!</p>
 
             <div class="info-box">
-                <strong>💡 Tautology vs. Contradiction vs. Contingency:</strong>
+                <strong> Tautology vs. Contradiction vs. Contingency:</strong>
                 <ul style="margin-top:6px;">
                     <li><strong>Tautology</strong> = Always true (p ∨ ¬p)</li>
                     <li><strong>Contradiction</strong> = Always false (p ∧ ¬p)</li>
@@ -802,17 +806,17 @@
 
             <h3>Rules of Inference</h3>
             <ul>
-                <li><strong>Modus Ponens:</strong> If p→q and p is true, then q must be true. "If it rains, grass gets wet. It rains. So grass gets wet."</li>
-                <li><strong>Modus Tollens:</strong> If p→q and ¬q is true, then ¬p. "If it rains, grass gets wet. Grass is dry. So it didn't rain."</li>
-                <li><strong>Hypothetical Syllogism:</strong> If p→q and q→r, then p→r. "Study → Pass → Graduate, so Study → Graduate."</li>
+                <li><strong>Modus Ponens:</strong> If pq and p is true, then q must be true. "If it rains, grass gets wet. It rains. So grass gets wet."</li>
+                <li><strong>Modus Tollens:</strong> If pq and ¬q is true, then ¬p. "If it rains, grass gets wet. Grass is dry. So it didn't rain."</li>
+                <li><strong>Hypothetical Syllogism:</strong> If pq and qr, then pr. "Study  Pass  Graduate, so Study  Graduate."</li>
             </ul>
 
-            <a href="#tools" class="try-tools-link">🛠️ Try: Truth Table Generator, De Morgan Verifier & Tautology Checker →</a>
+            <a href="#tools" class="try-tools-link"> Try: Truth Table Generator, De Morgan Verifier & Tautology Checker </a>
         </section>
 
         <!-- SET THEORY -->
         <section id="sets" class="card">
-            <h2>📐 Set Theory</h2>
+            <h2>Set Theory</h2>
             <p>A <strong>set</strong> is just a collection of things — imagine a bag of marbles. The marbles are <strong>elements</strong>. Order doesn't matter, and duplicates don't count: {1,2,3} = {3,1,2} = {1,1,2,3}.</p>
 
             <h3>Key Concepts</h3>
@@ -825,7 +829,7 @@
             </ul>
 
             <div class="deep-dive-box">
-                <h4>🔬 Why |{a,{a}}| = 2, Not 3</h4>
+                <h4>Why |{a,{a}}| = 2, Not 3</h4>
                 <p>This is one of the trickiest concepts. The set has exactly <strong>two</strong> elements:</p>
                 <ol>
                     <li>The element <strong>a</strong> (a simple element)</li>
@@ -853,11 +857,11 @@
             </ul>
 
             <div class="memory-aid">
-                <strong>🧠 Set De Morgan Visual:</strong> "The complement of a union is the intersection of complements." Picture two overlapping circles — the area OUTSIDE both circles is the intersection of the outside-of-A and outside-of-B regions.
+                <strong> Set De Morgan Visual:</strong> "The complement of a union is the intersection of complements." Picture two overlapping circles — the area OUTSIDE both circles is the intersection of the outside-of-A and outside-of-B regions.
             </div>
 
             <div class="walkthrough-box">
-                <h4>📋 Power Set Walkthrough: P({a,b})</h4>
+                <h4>Power Set Walkthrough: P({a,b})</h4>
                 <p>For a set with n=2 elements, |P(A)| = 2² = 4 subsets:</p>
                 <ol>
                     <li><strong>∅</strong> — the empty set (always a subset)</li>
@@ -868,26 +872,26 @@
                 <p>So P({a,b}) = {∅, {a}, {b}, {a,b}}. Notice: each subset corresponds to a binary choice for each element (include it or not) — that's why it's 2ⁿ.</p>
             </div>
 
-            <a href="#tools" class="try-tools-link">🛠️ Try: Set Calculator, Power Set Generator & Venn Diagram →</a>
+            <a href="#tools" class="try-tools-link">Try: Set Calculator, Power Set Generator & Venn Diagram</a>
         </section>
 
         <!-- FUNCTIONS -->
         <section id="functions" class="card">
-            <h2>⚡ Functions &amp; Sequences</h2>
+            <h2>Functions &amp; Sequences</h2>
             <p>Think of a function as a <strong>vending machine</strong>: each input (button press) gives exactly <strong>one</strong> output (snack). Every input must map to something, and it can't map to two different things.</p>
 
             <h3>Types of Functions</h3>
             <div class="function-grid">
-                <div class="mini-card"><h4>🔹 Injective (One‑to‑One)</h4><p>Different inputs → different outputs. No two inputs share the same output. <em>f(a)=1, f(b)=2, f(c)=3 ✓</em></p></div>
-                <div class="mini-card"><h4>🔸 Surjective (Onto)</h4><p>Every possible output gets used at least once. No output left behind. The range equals the codomain.</p></div>
-                <div class="mini-card"><h4>🔷 Bijective</h4><p>Both injective AND surjective. A perfect one‑to‑one pairing between domain and codomain.</p></div>
+                <div class="mini-card"><h4>Injective (One‑to‑One)</h4><p>Different inputs  different outputs. No two inputs share the same output. <em>f(a)=1, f(b)=2, f(c)=3 </em></p></div>
+                <div class="mini-card"><h4>Surjective (Onto)</h4><p>Every possible output gets used at least once. No output left behind. The range equals the codomain.</p></div>
+                <div class="mini-card"><h4>Bijective</h4><p>Both injective AND surjective. A perfect one‑to‑one pairing between domain and codomain.</p></div>
             </div>
 
             <div class="deep-dive-box">
-                <h4>🔬 The Subtle Difference: Codomain vs. Range</h4>
+                <h4>The Subtle Difference: Codomain vs. Range</h4>
                 <p><strong>Codomain</strong> = the "target set" declared for the function (all possible outputs).<br>
                     <strong>Range</strong> = the actual outputs produced by the function.</p>
-                <p>Example: f: {1,2} → {a,b,c} with f(1)=a, f(2)=b.<br>
+                <p>Example: f: {1,2}  {a,b,c} with f(1)=a, f(2)=b.<br>
                     Codomain = {a,b,c}, Range = {a,b}.<br>
                     The function is NOT surjective because 'c' is in the codomain but not in the range.</p>
             </div>
@@ -896,23 +900,23 @@
             <p>Do g first, then f: <strong>(f ∘ g)(x) = f(g(x))</strong>. Like putting money in machine g to get a token, then using that token in machine f.</p>
 
             <h3>Floor &amp; Ceiling</h3>
-            <p><strong>Floor ⌊x⌋:</strong> Round DOWN toward −∞. Think "floor = down." ⌊3.7⌋ = 3, ⌊−1.2⌋ = −2 (more negative is "down").<br>
-                <strong>Ceiling ⌈x⌉:</strong> Round UP toward +∞. ⌈3.1⌉ = 4, ⌈−1.8⌉ = −1 (less negative is "up").</p>
+            <p><strong>Floor x:</strong> Round DOWN toward −∞. Think "floor = down." 3.7 = 3, −1.2 = −2 (more negative is "down").<br>
+                <strong>Ceiling x:</strong> Round UP toward +∞. 3.1 = 4, −1.8 = −1 (less negative is "up").</p>
 
             <div class="danger-box">
-                <strong>⚠️ Most Common Mistake:</strong> ⌊−1.2⌋ = <strong>−2</strong>, NOT −1. Floor always goes to the LEFT on the number line (toward −∞). For negative numbers, that means more negative.
+                <strong> Most Common Mistake:</strong> −1.2 = <strong>−2</strong>, NOT −1. Floor always goes to the LEFT on the number line (toward −∞). For negative numbers, that means more negative.
             </div>
 
             <h3>Sequences &amp; Sums</h3>
             <p>A sequence is a list given by a formula. For <strong>aₙ = 2·(−3)ⁿ + 5ⁿ</strong>:<br>a₀ = 2·1 + 1 = 3, a₁ = 2·(−3) + 5 = −1, a₂ = 2·9 + 25 = 43, a₄ = 787, a₅ = 2639.</p>
             <p><strong>Sum notation Σ:</strong> Σ_{k=1}^{5} (k+1) = 2+3+4+5+6 = 20.</p>
 
-            <a href="#tools" class="try-tools-link">🛠️ Try: Floor & Ceiling Calculator, Sequence Calculator & Function Analyzer →</a>
+            <a href="#tools" class="try-tools-link"> Try: Floor & Ceiling Calculator, Sequence Calculator & Function Analyzer </a>
         </section>
 
         <!-- ALGORITHMS -->
         <section id="algorithms" class="card">
-            <h2>🔢 Algorithms</h2>
+            <h2>Algorithms</h2>
             <p>An <strong>algorithm</strong> is a step‑by‑step recipe — like a cooking recipe but for solving problems with data.</p>
 
             <h3>Sum of All Integers in a List</h3>
@@ -930,14 +934,14 @@
             return position  // returns 0 if no even found</pre>
 
             <div class="walkthrough-box">
-                <h4>📋 Why Overwriting Gives the LAST Occurrence</h4>
+                <h4>Why Overwriting Gives the LAST Occurrence</h4>
                 <p>Imagine scanning the list [3, 6, 2, 8, 5]:</p>
                 <ol>
-                    <li>See 3 → skip (odd)</li>
-                    <li>See 6 → position = 2</li>
-                    <li>See 2 → position = 3 (overwrites 2)</li>
-                    <li>See 8 → position = 4 (overwrites 3)</li>
-                    <li>See 5 → skip</li>
+                    <li>See 3  skip (odd)</li>
+                    <li>See 6  position = 2</li>
+                    <li>See 2  position = 3 (overwrites 2)</li>
+                    <li>See 8  position = 4 (overwrites 3)</li>
+                    <li>See 5  skip</li>
                 </ol>
                 <p>Final: position = 4. Each even overwrites the previous, so only the LAST even survives.</p>
             </div>
@@ -957,18 +961,18 @@
             return pos</pre>
 
             <div class="info-box">
-                <strong>💡 Why > and not ≥?</strong> With ≥, if you encounter the same max value again, you'd update the position, giving the LAST occurrence. Using > ensures only a strictly LARGER value triggers an update, preserving the FIRST occurrence.
+                <strong> Why > and not ≥?</strong> With ≥, if you encounter the same max value again, you'd update the position, giving the LAST occurrence. Using > ensures only a strictly LARGER value triggers an update, preserving the FIRST occurrence.
             </div>
 
             <h3>Binary Search (on Sorted Lists Only!)</h3>
             <p>Check the middle. If it's your target, done. If target is smaller, search the left half; if larger, search the right half. Cuts the search space in half each time — <strong>much</strong> faster than linear search.</p>
 
-            <a href="#tools" class="try-tools-link">🛠️ Try: Insertion Sort, Bubble Sort & Search Simulators →</a>
+            <a href="#tools" class="try-tools-link">Try: Insertion Sort, Bubble Sort & Search Simulators</a>
         </section>
 
         <!-- GRAPH THEORY -->
         <section id="graphs" class="card">
-            <h2>🔗 Graph Theory</h2>
+            <h2>Graph Theory</h2>
             <p>A <strong>graph</strong> is a bunch of points (<strong>vertices</strong>) connected by lines (<strong>edges</strong>). Think social network: people = vertices, friendships = edges.</p>
 
             <h3>Graph Types</h3>
@@ -985,7 +989,7 @@
             <p>$$\sum \deg(v) = 2|E|$$ The sum of all vertex degrees equals twice the number of edges. Each edge contributes 1 to the degree of each of its two ends. <strong>A loop counts as 2</strong> toward the degree of its vertex.</p>
 
             <div class="deep-dive-box">
-                <h4>🔬 Why Loops Count as 2</h4>
+                <h4>Why Loops Count as 2</h4>
                 <p>A loop connects a vertex to itself. Imagine tracing around the vertex — the loop touches it at two "ends." So it contributes 2 to that vertex's degree and 2 to the total degree sum, keeping the formula Σdeg = 2|E| consistent.</p>
             </div>
 
@@ -993,7 +997,7 @@
             <p>Vertices can be split into two groups such that <strong>every edge goes between groups</strong> — no edges within a group. A graph with an odd‑length cycle (like a triangle) <strong>cannot</strong> be bipartite.</p>
 
             <div class="memory-aid">
-                <strong>🧠 Quick Bipartite Test:</strong> Try to 2‑color the graph so no two same‑colored vertices are adjacent. If you can do it → bipartite. If you ever get stuck needing a third color → NOT bipartite. Odd cycles force this failure.
+                <strong> Quick Bipartite Test:</strong> Try to 2‑color the graph so no two same‑colored vertices are adjacent. If you can do it  bipartite. If you ever get stuck needing a third color  NOT bipartite. Odd cycles force this failure.
             </div>
 
             <h3>Special Graphs</h3>
@@ -1012,25 +1016,25 @@
                 <div><svg id="k23Graph"></svg><div class="graph-label">K₂,₃ — Complete Bipartite</div></div>
             </div>
 
-            <a href="#tools" class="try-tools-link">🛠️ Try: Handshaking Verifier, Bipartite Checker & Havel-Hakimi →</a>
+            <a href="#tools" class="try-tools-link"> Try: Handshaking Verifier, Bipartite Checker & Havel-Hakimi </a>
         </section>
 
         <!-- INTERACTIVE TOOLS SECTION -->
         <section id="tools" class="card">
-            <h2>🛠️ Interactive Tools</h2>
+            <h2>Interactive Tools</h2>
             <p>All calculators, verifiers, visualizers, and simulators in one place. Pick any tool and experiment!</p>
 
-            <h3>🧠 Logic Tools</h3>
+            <h3>Logic Tools</h3>
             <div class="tools-grid">
                 <div class="tool-card">
-                    <h4>🔧 Truth Table Generator</h4>
+                    <h4>Truth Table Generator</h4>
                     <p class="tool-desc">Generate truth tables for AND, OR, IF-THEN, BICONDITIONAL, NAND, and NOR.</p>
                     <div class="tool-box">
                         <select id="operator">
                             <option value="and">P ∧ Q (AND)</option>
                             <option value="or">P ∨ Q (OR)</option>
-                            <option value="imp">P → Q (IF-THEN)</option>
-                            <option value="bic">P ↔ Q (BICONDITIONAL)</option>
+                            <option value="imp">P  Q (IF-THEN)</option>
+                            <option value="bic">P  Q (BICONDITIONAL)</option>
                             <option value="nand">P NAND Q</option>
                             <option value="nor">P NOR Q</option>
                         </select>
@@ -1040,7 +1044,7 @@
                 </div>
 
                 <div class="tool-card">
-                    <h4>🔧 De Morgan Verifier</h4>
+                    <h4>De Morgan Verifier</h4>
                     <p class="tool-desc">Pick values for P and Q to verify ¬(P∧Q) ≡ ¬P∨¬Q.</p>
                     <div class="tool-box">
                         <select id="dmP"><option value="true">P = True</option><option value="false">P = False</option></select>
@@ -1051,15 +1055,15 @@
                 </div>
 
                 <div class="tool-card">
-                    <h4>🔧 Tautology Quick Check</h4>
+                    <h4>Tautology Quick Check</h4>
                     <p class="tool-desc">Select a common expression to test if it's a tautology (always true).</p>
                     <div class="tool-box">
                         <select id="tautologySelect">
                             <option value="p or not p">p ∨ ¬p</option>
                             <option value="p and not p">p ∧ ¬p</option>
-                            <option value="p implies (q implies p)">p → (q → p)</option>
-                            <option value="not(p and q) iff (not p or not q)">¬(p∧q) ↔ (¬p∨¬q)</option>
-                            <option value="(p and (p implies q)) implies q">(p ∧ (p→q)) → q</option>
+                            <option value="p implies (q implies p)">p  (q  p)</option>
+                            <option value="not(p and q) iff (not p or not q)">¬(p∧q)  (¬p∨¬q)</option>
+                            <option value="(p and (p implies q)) implies q">(p ∧ (pq))  q</option>
                         </select>
                         <button onclick="checkTautology()">Check</button>
                     </div>
@@ -1067,10 +1071,10 @@
                 </div>
             </div>
 
-            <h3>📐 Set Theory Tools</h3>
+            <h3>Set Theory Tools</h3>
             <div class="tools-grid">
                 <div class="tool-card">
-                    <h4>🔧 Set Calculator</h4>
+                    <h4>Set Calculator</h4>
                     <p class="tool-desc">Compute Union, Intersection, Difference, and Membership Tables.</p>
                     <div class="tool-box">
                         <input id="setA" placeholder="1,2,3" style="width:130px;" />
@@ -1084,7 +1088,7 @@
                 </div>
 
                 <div class="tool-card">
-                    <h4>🔧 Power Set Generator</h4>
+                    <h4>Power Set Generator</h4>
                     <p class="tool-desc">Generate P(A) — all subsets of the given set.</p>
                     <div class="tool-box">
                         <input id="powerSetInput" placeholder="a,b,c" style="width:180px;" />
@@ -1094,7 +1098,7 @@
                 </div>
 
                 <div class="tool-card">
-                    <h4>🔧 Venn Diagram (2‑Set)</h4>
+                    <h4>Venn Diagram (2‑Set)</h4>
                     <p class="tool-desc">Draw a visual Venn diagram for two sets.</p>
                     <div class="tool-box">
                         <input id="vennA" placeholder="1,2,3" style="width:130px;" />
@@ -1105,11 +1109,11 @@
                 </div>
             </div>
 
-            <h3>⚡ Function & Sequence Tools</h3>
+            <h3>Function & Sequence Tools</h3>
             <div class="tools-grid">
                 <div class="tool-card">
-                    <h4>🔧 Floor &amp; Ceiling Calculator</h4>
-                    <p class="tool-desc">Compute ⌊x⌋ and ⌈x⌉ for any real number.</p>
+                    <h4>Floor &amp; Ceiling Calculator</h4>
+                    <p class="tool-desc">Compute x and x for any real number.</p>
                     <div class="tool-box">
                         <input id="floorInput" placeholder="e.g. -1.2" style="width:160px;" />
                         <button onclick="calcFloorCeil()">Calculate</button>
@@ -1118,7 +1122,7 @@
                 </div>
 
                 <div class="tool-card">
-                    <h4>🔧 Sequence Term Calculator</h4>
+                    <h4>Sequence Term Calculator</h4>
                     <p class="tool-desc">Compute aₙ = 2·(−3)ⁿ + 5ⁿ for any n.</p>
                     <div class="tool-box">
                         <input id="seqN" placeholder="e.g. 4" style="width:120px;" type="number" />
@@ -1128,10 +1132,10 @@
                 </div>
 
                 <div class="tool-card">
-                    <h4>🔧 Function Type Analyzer</h4>
+                    <h4>Function Type Analyzer</h4>
                     <p class="tool-desc">Check if a mapping is injective, surjective, or bijective.</p>
                     <div class="tool-box">
-                        <input id="funcMapping" placeholder="a→1, b→2, c→3" style="width:240px;" />
+                        <input id="funcMapping" placeholder="a1, b2, c3" style="width:240px;" />
                         <input id="funcCodomain" placeholder="Codomain: 1,2,3" style="width:160px;" />
                         <button onclick="analyzeFunction()">Analyze</button>
                     </div>
@@ -1139,41 +1143,41 @@
                 </div>
 
                 <div class="tool-card">
-                    <h4>🔧 Function Composition Machine</h4>
+                    <h4>Function Composition Machine</h4>
                     <p class="tool-desc">Compute f∘g by entering two mappings.</p>
                     <div class="tool-box">
-                        <input id="gMapping" placeholder="g: 1→a, 2→b" style="width:200px;" />
-                        <input id="fMapping" placeholder="f: a→x, b→y" style="width:200px;" />
+                        <input id="gMapping" placeholder="g: 1a, 2b" style="width:200px;" />
+                        <input id="fMapping" placeholder="f: ax, by" style="width:200px;" />
                         <button onclick="composeFunctions()">Compute f ∘ g</button>
                     </div>
                     <div id="composeOutput" class="result-box">Enter both mappings to see the composition.</div>
                 </div>
             </div>
 
-            <h3>🔢 Algorithm Tools</h3>
+            <h3>Algorithm Tools</h3>
             <div class="tools-grid">
                 <div class="tool-card">
-                    <h4>🔧 Insertion Sort Visualizer</h4>
+                    <h4>Insertion Sort Visualizer</h4>
                     <p class="tool-desc">Step through Insertion Sort on [1,5,2,4,3].</p>
                     <div class="tool-box">
                         <button onclick="showInsertionStep()">Next Step</button>
-                        <button class="secondary" onclick="resetInsertion()">↺ Reset</button>
+                        <button class="secondary" onclick="resetInsertion()"> Reset</button>
                     </div>
                     <div id="insertOutput" class="result-box">Press "Next Step" to trace Insertion Sort.</div>
                 </div>
 
                 <div class="tool-card">
-                    <h4>🔧 Bubble Sort Visualizer</h4>
+                    <h4>Bubble Sort Visualizer</h4>
                     <p class="tool-desc">Step through Bubble Sort on [1,5,2,4,3].</p>
                     <div class="tool-box">
                         <button onclick="showBubbleStep()">Next Step</button>
-                        <button class="secondary" onclick="resetBubble()">↺ Reset</button>
+                        <button class="secondary" onclick="resetBubble()"> Reset</button>
                     </div>
                     <div id="bubbleOutput" class="result-box">Press "Next Step" to trace Bubble Sort.</div>
                 </div>
 
                 <div class="tool-card">
-                    <h4>🔧 Linear & Binary Search Simulator</h4>
+                    <h4>Linear & Binary Search Simulator</h4>
                     <p class="tool-desc">Search in sorted array: [3, 7, 12, 19, 25, 31, 42, 56, 68, 79].</p>
                     <div class="tool-box">
                         <input id="searchTarget" placeholder="Target (e.g. 25)" style="width:120px;" type="number" />
@@ -1185,10 +1189,10 @@
                 </div>
             </div>
 
-            <h3>🔗 Graph Theory Tools</h3>
+            <h3>Graph Theory Tools</h3>
             <div class="tools-grid">
                 <div class="tool-card">
-                    <h4>🔧 Handshaking Theorem Verifier</h4>
+                    <h4>Handshaking Theorem Verifier</h4>
                     <p class="tool-desc">Enter vertex degrees to verify Σdeg(v) = 2|E|.</p>
                     <div class="tool-box">
                         <input id="degreesInput" placeholder="e.g. 3,3,2,2" style="width:220px;" />
@@ -1198,7 +1202,7 @@
                 </div>
 
                 <div class="tool-card">
-                    <h4>🔧 Bipartite Quick Check</h4>
+                    <h4>Bipartite Quick Check</h4>
                     <p class="tool-desc">Check if common graphs are bipartite.</p>
                     <div class="tool-box">
                         <select id="bipartiteCheck">
@@ -1213,7 +1217,7 @@
                 </div>
 
                 <div class="tool-card">
-                    <h4>🔧 Havel‑Hakimi Graphical Check</h4>
+                    <h4>Havel‑Hakimi Graphical Check</h4>
                     <p class="tool-desc">Check if a degree sequence can belong to a simple graph.</p>
                     <div class="tool-box">
                         <input id="degSeqInput" placeholder="e.g. 4,3,3,2,2" style="width:200px;" />
@@ -1226,33 +1230,33 @@
 
         <!-- COMMON MISTAKES -->
         <section id="mistakes" class="card">
-            <h2>⚠️ Common Mistakes to Avoid</h2>
-            <div class="danger-box"><strong>🔴 Truth Tables:</strong> Forgetting that <strong>p→q is TRUE when p is FALSE</strong>. The promise isn't broken if the "if" part never happens.</div>
-            <div class="danger-box"><strong>🔴 De Morgan's Laws:</strong> Mixing them up — <strong>¬(A AND B) = ¬A OR ¬B</strong>, NOT ¬A AND ¬B. The connective flips!</div>
-            <div class="danger-box"><strong>🔴 Onto vs. Injective:</strong> For onto, check that <strong>every element of the codomain</strong> appears at least once — not just that the function produces outputs.</div>
-            <div class="danger-box"><strong>🔴 Floor of Negative Numbers:</strong> ⌊−1.2⌋ = <strong>−2</strong>, not −1. Floor always rounds toward −∞ (the more negative direction).</div>
-            <div class="danger-box"><strong>🔴 First Largest Element:</strong> Using ≥ instead of > in the algorithm gives the <strong>last</strong> occurrence, not the first. Use strict > to keep the first.</div>
-            <div class="danger-box"><strong>🔴 Graph Isomorphism:</strong> Having the same number of vertices and edges is <strong>not enough</strong>. The connection pattern must match exactly.</div>
-            <div class="danger-box"><strong>🔴 Bipartite Graphs:</strong> Any graph with an <strong>odd‑length cycle</strong> (triangle, pentagon, etc.) is NOT bipartite — you'd need 3 colors.</div>
-            <div class="danger-box"><strong>🔴 Power Set Cardinality:</strong> |P(A)| = 2^{|A|}. For A={a,{a}}, |A|=2, so |P(A)|=4, not 2. {a} is an element, not a subset in this context.</div>
+            <h2>Common Mistakes to Avoid</h2>
+            <div class="danger-box"><strong> Truth Tables:</strong> Forgetting that <strong>pq is TRUE when p is FALSE</strong>. The promise isn't broken if the "if" part never happens.</div>
+            <div class="danger-box"><strong> De Morgan's Laws:</strong> Mixing them up — <strong>¬(A AND B) = ¬A OR ¬B</strong>, NOT ¬A AND ¬B. The connective flips!</div>
+            <div class="danger-box"><strong> Onto vs. Injective:</strong> For onto, check that <strong>every element of the codomain</strong> appears at least once — not just that the function produces outputs.</div>
+            <div class="danger-box"><strong> Floor of Negative Numbers:</strong> −1.2 = <strong>−2</strong>, not −1. Floor always rounds toward −∞ (the more negative direction).</div>
+            <div class="danger-box"><strong> First Largest Element:</strong> Using ≥ instead of > in the algorithm gives the <strong>last</strong> occurrence, not the first. Use strict > to keep the first.</div>
+            <div class="danger-box"><strong> Graph Isomorphism:</strong> Having the same number of vertices and edges is <strong>not enough</strong>. The connection pattern must match exactly.</div>
+            <div class="danger-box"><strong> Bipartite Graphs:</strong> Any graph with an <strong>odd‑length cycle</strong> (triangle, pentagon, etc.) is NOT bipartite — you'd need 3 colors.</div>
+            <div class="danger-box"><strong> Power Set Cardinality:</strong> |P(A)| = 2^{|A|}. For A={a,{a}}, |A|=2, so |P(A)|=4, not 2. {a} is an element, not a subset in this context.</div>
         </section>
 
         <!-- PRACTICE PROBLEMS -->
         <section id="practice" class="card">
-            <h2>📝 Practice Problems</h2>
+            <h2>Practice Problems</h2>
             <p>Test your understanding with these random multiple‑choice questions. Each attempt gives instant feedback.</p>
             <div id="quizContainer">
                 <div class="quiz-question" id="quizQuestion"></div>
                 <div class="quiz-options" id="quizOptions"></div>
                 <div id="quizFeedback" class="quiz-feedback"></div>
-                <button onclick="newQuizQuestion()" class="secondary" style="margin-top:12px;">🔄 New Question</button>
+                <button onclick="newQuizQuestion()" class="secondary" style="margin-top:12px;"> New Question</button>
             </div>
             <div id="quizScore" style="margin-top:10px;color:var(--muted);"></div>
         </section>
 
         <!-- SOLUTIONS ACCORDION -->
         <section id="solutions" class="card">
-            <h2>📚 All Problems &amp; Solutions</h2>
+            <h2>All Problems &amp; Solutions</h2>
             <p>Click each sheet to expand detailed solutions and explanations.</p>
             <div class="accordion">
                 <button class="accordion-btn">Sheet 1 — Propositions &amp; Negations</button>
@@ -1274,8 +1278,8 @@
                 </div>
                 <button class="accordion-btn">Sheet 4 — Rules of Inference</button>
                 <div class="accordion-content">
-                    <p><strong>Modus Ponens:</strong> p→q, p ⊢ q. "If it rains, grass is wet. It's raining. Therefore grass is wet."</p>
-                    <p><strong>Modus Tollens:</strong> p→q, ¬q ⊢ ¬p. "If it rains, grass is wet. Grass is dry. Therefore it didn't rain."</p>
+                    <p><strong>Modus Ponens:</strong> pq, p ⊢ q. "If it rains, grass is wet. It's raining. Therefore grass is wet."</p>
+                    <p><strong>Modus Tollens:</strong> pq, ¬q ⊢ ¬p. "If it rains, grass is wet. Grass is dry. Therefore it didn't rain."</p>
                 </div>
                 <button class="accordion-btn">Sheet 5 — Set Theory Exercises</button>
                 <div class="accordion-content">
@@ -1284,8 +1288,8 @@
                 </div>
                 <button class="accordion-btn">Sheet 7 — Functions: Injective, Surjective, Bijective</button>
                 <div class="accordion-content">
-                    <p><strong>Injective check:</strong> Are any two domain elements mapping to the same output? If yes → NOT injective.</p>
-                    <p><strong>Surjective check:</strong> Does every element of the codomain appear as an output? If any is missing → NOT surjective.</p>
+                    <p><strong>Injective check:</strong> Are any two domain elements mapping to the same output? If yes  NOT injective.</p>
+                    <p><strong>Surjective check:</strong> Does every element of the codomain appear as an output? If any is missing  NOT surjective.</p>
                 </div>
                 <button class="accordion-btn">Sheet 8 — Sequences, Sums &amp; Bitwise Ops</button>
                 <div class="accordion-content">
@@ -1306,16 +1310,16 @@
 
         <!-- FAQ -->
         <section id="faq" class="card">
-            <h2>❓ Frequently Asked Questions</h2>
+            <h2>Frequently Asked Questions</h2>
             <div class="accordion">
                 <button class="accordion-btn">What is the difference between a set and a multiset?</button>
                 <div class="accordion-content"><p>In a set, elements are unique and order doesn't matter. In a multiset (or bag), duplicates are allowed (e.g., {a, a, b} is a valid multiset).</p></div>
                 <button class="accordion-btn">Can a function be both injective and not surjective?</button>
-                <div class="accordion-content"><p>Yes. Example: f: {1,2} → {a,b,c} with f(1)=a, f(2)=b. It's injective (no duplicates) but not surjective (c is missing).</p></div>
+                <div class="accordion-content"><p>Yes. Example: f: {1,2}  {a,b,c} with f(1)=a, f(2)=b. It's injective (no duplicates) but not surjective (c is missing).</p></div>
                 <button class="accordion-btn">How many edges does a complete graph Kₙ have?</button>
                 <div class="accordion-content"><p>$$\binom{n}{2} = \frac{n(n-1)}{2}$$ edges. Each pair of vertices is connected by exactly one edge.</p></div>
                 <button class="accordion-btn">What is the difference between floor and ceiling for negative numbers?</button>
-                <div class="accordion-content"><p>Floor rounds toward −∞: ⌊−2.3⌋ = −3. Ceiling rounds toward +∞: ⌈−2.3⌉ = −2. Think number line: floor is left, ceiling is right.</p></div>
+                <div class="accordion-content"><p>Floor rounds toward −∞: −2.3 = −3. Ceiling rounds toward +∞: −2.3 = −2. Think number line: floor is left, ceiling is right.</p></div>
                 <button class="accordion-btn">Is an empty set a subset of every set?</button>
                 <div class="accordion-content"><p>Yes, ∅ ⊆ A for any set A. There's a logical proof: the statement "if x ∈ ∅ then x ∈ A" is vacuously true because x ∈ ∅ is always false.</p></div>
             </div>

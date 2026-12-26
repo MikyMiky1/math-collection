@@ -667,13 +667,17 @@ section h2::before {
   }
 }
     </style>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Archivo+Black&family=Archivo:wght@400;500;600;700&family=JetBrains+Mono:wght@400;600&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="theme.css">
 </head>
-<body>
+<body data-tool="linalg">
 
     <!-- 1. Header -->
     <header id="main-header">
         <div class="header-content">
-            <h1>BS126 Mathematics (2): Linear Algebra and Applications</h1>
+            <h1>Linear algebra and applications</h1>
             <div class="instructor-info">
                 <p><strong>Instructor:</strong> Associate Prof. Mohamed Salah Selmy &amp; Associate Prof. Islam M. Abdelqawee</p>
             </div>
@@ -1455,8 +1459,8 @@ x = (-2, 0, 1)</code></pre>
         <p><strong>Solution:</strong></p>
         <ol>
             <li>Augmented matrix: <code>[ [1, 1, 3], [2, -1, 0] ]</code></li>
-            <li>Eliminate: <code>R₂ ← R₂ – 2·R₁</code> → <code>[ [1, 1, 3], [0, -3, -6] ]</code></li>
-            <li>Back‑substitute: <code>-3y = -6 → y = 2</code>; <code>x + 2 = 3 → x = 1</code></li>
+            <li>Eliminate: <code>R₂  R₂ – 2·R₁</code>  <code>[ [1, 1, 3], [0, -3, -6] ]</code></li>
+            <li>Back‑substitute: <code>-3y = -6  y = 2</code>; <code>x + 2 = 3  x = 1</code></li>
         </ol>
         <p><strong>Answer:</strong> <code>(x, y) = (1, 2)</code></p>
     </div>
@@ -1466,7 +1470,7 @@ x = (-2, 0, 1)</code></pre>
         <p><strong>Problem:</strong> Find eigenvalues of <code>A = [[4, 1], [2, 3]]</code>.</p>
         <p><strong>Solution:</strong></p>
         <ol>
-            <li>Characteristic equation: <code>det(A – λI) = 0</code> → <code>(4–λ)(3–λ) – 1·2 = 0</code></li>
+            <li>Characteristic equation: <code>det(A – λI) = 0</code>  <code>(4–λ)(3–λ) – 1·2 = 0</code></li>
             <li>Simplify: <code>λ² – 7λ + 10 = 0</code></li>
             <li>Factor: <code>(λ–5)(λ–2) = 0</code></li>
         </ol>
@@ -1655,7 +1659,7 @@ x = (-2, 0, 1)</code></pre>
             <ul>
                 <li><strong>Algebraic:</strong> <code>A·B = Σ aᵢbᵢ</code></li>
                 <li><strong>Geometric:</strong> <code>|A||B| cos(θ)</code></li>
-                <li><strong>Orthogonal:</strong> <code>A·B = 0 ⇔ θ = 90°</code></li>
+                <li><strong>Orthogonal:</strong> <code>A·B = 0  θ = 90°</code></li>
             </ul>
         </div>
 
@@ -1705,7 +1709,7 @@ x = (-2, 0, 1)</code></pre>
             <h3>Diagonalization Condition</h3>
             <ul>
                 <li><strong>Critical Rule:</strong> <code>Geometric Multiplicity = Algebraic Multiplicity</code> for <em>every</em> eigenvalue.</li>
-                <li><strong>Shortcut:</strong> <code>n</code> distinct eigenvalues ⇒ <strong>always</strong> diagonalizable.</li>
+                <li><strong>Shortcut:</strong> <code>n</code> distinct eigenvalues  <strong>always</strong> diagonalizable.</li>
             </ul>
         </div>
 

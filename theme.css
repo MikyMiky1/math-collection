@@ -461,3 +461,30 @@ body[data-tool="calc"] .lesson h4 { color: inherit !important; }
   .intro h1 { font-size: clamp(32px, 10vw, 44px); }
   body[data-tool] .sidebar { position: static !important; width: auto !important; }
 }
+
+/* ---------- discrete: the magenta band is a lamp at night ----------
+   Same band, same layout, same type. The field drops to a deep raspberry
+   (#8e2f5c: 7.2:1 for paper text on it) and everything inside it flips to
+   paper so it still passes. Thin marks that sit on the dark ground keep a
+   lighter berry so they stay visible. */
+body[data-tool="discrete"] { --accent: #8e2f5c; }
+body[data-tool="discrete"] .hero h1,
+body[data-tool="discrete"] .hero p,
+body[data-tool="discrete"] .hero .subtitle,
+body[data-tool="discrete"] .hero .badge,
+body[data-tool="discrete"] .hero .try-tools-link,
+body[data-tool="discrete"] .hero .mini-card,
+body[data-tool="discrete"] .hero .mini-card *,
+body[data-tool="discrete"] .hero .icon-num,
+body[data-tool="discrete"] .hero .hero-grid * {
+  color: #fff6e8 !important;
+  -webkit-text-fill-color: #fff6e8 !important;
+}
+body[data-tool="discrete"] .hero .mini-card {
+  background: transparent !important;
+  border: 1.5px solid rgba(255, 246, 232, .45) !important;
+}
+body[data-tool="discrete"] .hero .try-tools-link { border-color: #fff6e8 !important; }
+body[data-tool="discrete"] .sidebar nav a.active,
+body[data-tool="discrete"] .sidebar nav a.tools-link { border-color: #d2729b !important; }
+body[data-tool="discrete"] #main-header::before { background: #d2729b !important; }

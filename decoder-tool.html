@@ -307,9 +307,12 @@
     @media (max-width: 800px) {
       .main-layout {
         flex-direction: column;
+        min-width: 0;
       }
       .diagram-panel {
-        min-width: auto;
+        min-width: 0;
+        width: 100%;
+        max-width: 100%;
       }
       .info-panel {
         flex: 1 1 auto;
